@@ -1,0 +1,44 @@
+import frontmatter
+from jinja2 import Markup
+from markdown import markdown
+import os
+
+class Act:
+	def __init__(self, code=None, metadata=None, content=None):
+		self.code = code
+		self.metadata = metadata
+		self.content = content
+	
+	@property
+	def number(self):
+		if 'number' in self.metadata:
+			return self.metadata['number']
+		return int(self.code[-5:])
+	
+	@property
+	def year(self):
+		if 'year' in self.metadata:
+			return self.metadata['year']
+		return int(self.code[1:5])
+	
+	@property
+	def formats(self):
+		return [filename.split('.')[1] for filename in sorted(os.listdir('data/acts')) if filename.startswith(self.code)]
+	
+	def render(self):
+		return Markup(markdown(self.content))
+	
+	@classmethod
+	def from_file(cls, code):
+		data = frontmatter.load(os.path.join('data/acts', code + '.md'))
+		return cls(code, data.metadata, data.content)
+
+def generate(core):
+	# Index
+	
+	acts = []
+	for filename in sorted(os.listdir('data/acts')):
+		if filename.endswith('.md'):
+			acts.append(Act.from_file(filename[:-3]))
+	
+	core.render('legislation/index.html', 'frlsim/index.html', acts=acts)

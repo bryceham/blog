@@ -1,0 +1,12 @@
+{% extends "frlsim/base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+	<h1>Acts (as made)</h1>
+	<ul class="ui list">
+		{% for act in acts %}
+			<li><a href="/legislation/act/{{ act.code }}">{{ act.metadata.title }}</a></li>
+		{% endfor %}
+	</ul>
+{% endblock %}

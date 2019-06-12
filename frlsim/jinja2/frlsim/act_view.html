@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ act.metadata.title }}{% endblock %}
+
+{% block content %}
+	<h1>{{ act.metadata.title }}</h1>
+	
+	<p>
+		Act No. {{ act.number }} of {{ act.year }}.
+		{% if act.metadata.introducer %}Introduced by <a href="https://www.reddit.com/u/{{ act.metadata.introducer }}">/u/{{ act.metadata.introducer }}</a>.{% endif %}
+		Assented to {{ act.metadata.assent }}.
+	</p>
+	
+	<div class="ui top attached tabular menu">
+		{% if act.content.strip()|length > 0 %}<a class="active item" data-tab="text">Text</a>{% endif %}
+		<a class="{% if act.content.strip()|length == 0 %}active {% endif %}item" data-tab="download">Download</a>
+		{% if act.metadata.urls %}<a class="item" data-tab="urls">External links</a>{% endif %}
+	</div>
+	
+	{% if act.content.strip()|length > 0 %}
+		<div class="ui bottom attached active tab segment" data-tab="text">
+			{{ act.render() }}
+		</div>
+	{% endif %}
+	
+	<div class="ui bottom attached {% if act.content.strip()|length == 0 %}active {% endif %}tab segment" data-tab="download">
+		<ul class="ui list">
+			{% for format in act.formats %}
+				<li><a href="{{ url_for('.act_download', code=act.code, format=format) }}">
+					{{ format.upper() }}
+					{% if format == 'md' and act.content.strip()|length == 0 %}
+						(metadata only)
+					{% endif %}
+				</a></li>
+			{% endfor %}
+		</ul>
+	</div>
+	
+	{% if act.metadata.urls %}
+		<div class="ui bottom attached tab segment" data-tab="urls">
+			<ul class="ui list">
+			{% for url in act.metadata.urls %}
+				<li><a href="{{ url }}">{{ url }}</a></li>
+			{% endfor %}
+		</ul>
+		</div>
+	{% endif %}
+{% endblock %}
+
+{% block script %}
+	<script>
+		$('.tabular.menu .item').tab();
+	</script>
+{% endblock %}
