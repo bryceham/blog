@@ -36,6 +36,8 @@ class Act:
 	def can_render(self):
 		if self.content:
 			return True
+		if 'html' in self.autoconverted:
+			return True
 		if 'md' in self.autoconverted:
 			return True
 		if 'txt' in self.autoconverted:
