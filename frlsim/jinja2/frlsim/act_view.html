@@ -17,6 +17,7 @@
 		<a class="{% if act.content.strip()|length == 0 %}active {% endif %}item" data-tab="download">Download</a>
 		{% if act.metadata.amends or act.metadata.repeals %}<a class="item" data-tab="amends">Amends</a>{% endif %}
 		{% if act.amended_by or act.repealed_by %}<a class="item" data-tab="amended_by">Amended by</a>{% endif %}
+		{% if act.compilations %}<a class="item" data-tab="compilations">Compilations</a>{% endif %}
 		{% if act.metadata.urls %}<a class="item" data-tab="urls">External links</a>{% endif %}
 	</div>
 	
@@ -81,6 +82,16 @@
 					{% endfor %}
 				</ul>
 			{% endif %}
+		</div>
+	{% endif %}
+	
+	{% if act.compilations %}
+		<div class="ui bottom attached tab segment" data-tab="compilations">
+			<ul class="ui list">
+				{% for compilation in act.compilations %}
+					<li><a href="/legislation/compilation/{{ compilation.code }}">Up to the {{ compilation.upto.metadata.title }}</a></li>
+				{% endfor %}
+			</ul>
 		</div>
 	{% endif %}
 	

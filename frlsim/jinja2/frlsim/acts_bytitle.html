@@ -5,7 +5,7 @@
 {% block content %}
 	<h1>Acts by short title</h1>
 	
-	{% for letter, letter_acts in acts|groupby('metadata.title.0') %}
+	{% for letter, letter_acts in acts|sort(attribute='metadata.title')|groupby('metadata.title.0') %}
 		<h2>{{ letter }}</h2>
 		<ul class="ui list">
 			{% for act in letter_acts %}
