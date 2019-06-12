@@ -45,6 +45,8 @@ class Act:
 	def render(self):
 		if self.content:
 			return Markup(markdown(self.content))
+		if 'html' in self.autoconverted:
+			return Markup(markdown(self.autoconverted['html']))
 		if 'md' in self.autoconverted:
 			return Markup(markdown(self.autoconverted['md']))
 		if 'txt' in self.autoconverted:
@@ -54,15 +56,15 @@ class Act:
 	def autoconvert(self):
 		formats = self.formats
 		if 'docx' in formats:
-			args = ['pandoc', os.path.join('data/acts', self.code + '.docx'), '-t', 'markdown']
+			args = ['pandoc', os.path.join('data/acts', self.code + '.docx'), '-t', 'html']
 			print('Running {}'.format(' '.join(args)))
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			self.autoconverted['md'] = result.stdout
+			self.autoconverted['html'] = result.stdout
 		elif 'odt' in formats:
-			args = ['pandoc', os.path.join('data/acts', self.code + '.odt'), '-t', 'markdown']
+			args = ['pandoc', os.path.join('data/acts', self.code + '.odt'), '-t', 'html']
 			print('Running {}'.format(' '.join(args)))
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			self.autoconverted['md'] = result.stdout
+			self.autoconverted['html'] = result.stdout
 		elif 'pdf' in formats:
 			args = ['pdftotext', os.path.join('data/acts', self.code + '.pdf'), '-']
 			print('Running {}'.format(' '.join(args)))
@@ -92,6 +94,8 @@ class Compilation:
 	def can_render(self):
 		if self.content:
 			return True
+		if 'html' in self.autoconverted:
+			return True
 		if 'md' in self.autoconverted:
 			return True
 		if 'txt' in self.autoconverted:
@@ -101,6 +105,8 @@ class Compilation:
 	def render(self):
 		if self.content:
 			return Markup(markdown(self.content))
+		if 'html' in self.autoconverted:
+			return Markup(self.autoconverted['html'])
 		if 'md' in self.autoconverted:
 			return Markup(markdown(self.autoconverted['md']))
 		if 'txt' in self.autoconverted:
@@ -110,15 +116,15 @@ class Compilation:
 	def autoconvert(self):
 		formats = self.formats
 		if 'docx' in formats:
-			args = ['pandoc', os.path.join('data/compilations', self.code + '.docx'), '-t', 'markdown']
+			args = ['pandoc', os.path.join('data/compilations', self.code + '.docx'), '-t', 'html']
 			print('Running {}'.format(' '.join(args)))
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			self.autoconverted['md'] = result.stdout
+			self.autoconverted['html'] = result.stdout
 		elif 'odt' in formats:
-			args = ['pandoc', os.path.join('data/compilations', self.code + '.odt'), '-t', 'markdown']
+			args = ['pandoc', os.path.join('data/compilations', self.code + '.odt'), '-t', 'html']
 			print('Running {}'.format(' '.join(args)))
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			self.autoconverted['md'] = result.stdout
+			self.autoconverted['html'] = result.stdout
 		elif 'pdf' in formats:
 			args = ['pdftotext', os.path.join('data/compilations', self.code + '.pdf'), '-']
 			print('Running {}'.format(' '.join(args)))
