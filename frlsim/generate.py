@@ -4,15 +4,11 @@ from markdown import markdown
 import os
 import subprocess
 
-class Act:
+class Document:
 	def __init__(self, code=None, metadata=None, content=None):
 		self.code = code
 		self.metadata = metadata
 		self.content = content
-		
-		self.amended_by = []
-		self.repealed_by = []
-		self.compilations = []
 		
 		self.autoconverted = {}
 	
@@ -30,7 +26,7 @@ class Act:
 	
 	@property
 	def formats(self):
-		return [filename.split('.')[1] for filename in sorted(os.listdir('data/acts')) if filename.startswith(self.code)]
+		return [filename.split('.')[1] for filename in sorted(os.listdir(os.path.join('data', self.FOLDER_NAME))) if filename.startswith(self.code)]
 	
 	@property
 	def can_render(self):
@@ -58,94 +54,57 @@ class Act:
 	def autoconvert(self):
 		formats = self.formats
 		if 'docx' in formats:
-			args = ['pandoc', os.path.join('data/acts', self.code + '.docx'), '-t', 'html']
+			args = ['pandoc', os.path.join('data', self.FOLDER_NAME, self.code + '.docx'), '-t', 'html']
 			print('Running {}'.format(' '.join(args)))
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
 			self.autoconverted['html'] = result.stdout
 		elif 'odt' in formats:
-			args = ['pandoc', os.path.join('data/acts', self.code + '.odt'), '-t', 'html']
+			args = ['pandoc', os.path.join('data', self.FOLDER_NAME, self.code + '.odt'), '-t', 'html']
 			print('Running {}'.format(' '.join(args)))
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
 			self.autoconverted['html'] = result.stdout
 		elif 'pdf' in formats:
-			args = ['pdftotext', '-layout', os.path.join('data/acts', self.code + '.pdf'), '-']
+			args = ['pdftotext', '-layout', os.path.join('data', self.FOLDER_NAME, self.code + '.pdf'), '-']
 			print('Running {}'.format(' '.join(args)))
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
 			self.autoconverted['txt'] = result.stdout
 	
 	@classmethod
 	def from_file(cls, code):
-		data = frontmatter.load(os.path.join('data/acts', code + '.md'))
+		data = frontmatter.load(os.path.join('data', cls.FOLDER_NAME, code + '.md'))
 		return cls(code, data.metadata, data.content.strip())
 
-class Compilation:
+class Act(Document):
+	FOLDER_NAME = 'acts'
+	
 	def __init__(self, code=None, metadata=None, content=None):
-		self.code = code
-		self.metadata = metadata
-		self.content = content
+		super().__init__(code, metadata, content)
+		
+		self.amended_by = []
+		self.repealed_by = []
+		self.compilations = []
+
+class Compilation(Document):
+	FOLDER_NAME = 'compilations'
+	
+	def __init__(self, code=None, metadata=None, content=None):
+		super().__init__(code, metadata, content)
 		
 		self.principal = None
 		self.upto = None
-		
-		self.autoconverted = {}
-	
-	@property
-	def formats(self):
-		return [filename.split('.')[1] for filename in sorted(os.listdir('data/compilations')) if filename.startswith(self.code)]
-	
-	def can_render(self):
-		if self.content:
-			return True
-		if 'html' in self.autoconverted:
-			return True
-		if 'md' in self.autoconverted:
-			return True
-		if 'txt' in self.autoconverted:
-			return True
-		return False
-	
-	def render(self):
-		if self.content:
-			return Markup(markdown(self.content))
-		if 'html' in self.autoconverted:
-			return Markup(self.autoconverted['html'])
-		if 'md' in self.autoconverted:
-			return Markup(markdown(self.autoconverted['md']))
-		if 'txt' in self.autoconverted:
-			return Markup('<pre>' + self.autoconverted['txt'] + '</pre>')
-		return None
-	
-	def autoconvert(self):
-		formats = self.formats
-		if 'docx' in formats:
-			args = ['pandoc', os.path.join('data/compilations', self.code + '.docx'), '-t', 'html']
-			print('Running {}'.format(' '.join(args)))
-			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			self.autoconverted['html'] = result.stdout
-		elif 'odt' in formats:
-			args = ['pandoc', os.path.join('data/compilations', self.code + '.odt'), '-t', 'html']
-			print('Running {}'.format(' '.join(args)))
-			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			self.autoconverted['html'] = result.stdout
-		elif 'pdf' in formats:
-			args = ['pdftotext', '-layout', os.path.join('data/compilations', self.code + '.pdf'), '-']
-			print('Running {}'.format(' '.join(args)))
-			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			self.autoconverted['txt'] = result.stdout
 	
 	@classmethod
 	def from_file(cls, code, acts_bycode):
-		data = frontmatter.load(os.path.join('data/compilations', code + '.md'))
-		compilation = cls(code, data.metadata, data.content.strip())
-		compilation.principal = acts_bycode[data.metadata['principal']]
-		compilation.upto = acts_bycode[data.metadata['upto']]
+		compilation = super().from_file(code)
+		compilation.principal = acts_bycode[compilation.metadata['principal']]
+		compilation.upto = acts_bycode[compilation.metadata['upto']]
 		return compilation
 
 def generate(core):
 	# Read Acts
 	
 	acts = []
-	for filename in sorted(os.listdir('data/acts')):
+	for filename in sorted(os.listdir(os.path.join('data', 'acts'))):
 		if filename.endswith('.md'):
 			act = Act.from_file(filename[:-3])
 			acts.append(act)
@@ -169,7 +128,7 @@ def generate(core):
 	# Read Compilations
 	
 	compilations = []
-	for filename in sorted(os.listdir('data/compilations')):
+	for filename in sorted(os.listdir(os.path.join('data', 'compilations'))):
 		if filename.endswith('.md'):
 			compilation = Compilation.from_file(filename[:-3], acts_bycode)
 			compilations.append(compilation)
