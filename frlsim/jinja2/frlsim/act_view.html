@@ -13,28 +13,34 @@
 	</p>
 	
 	<div class="ui top attached tabular menu">
-		{% if act.content.strip()|length > 0 %}<a class="active item" data-tab="text">Text</a>{% endif %}
-		<a class="{% if act.content.strip()|length == 0 %}active {% endif %}item" data-tab="download">Download</a>
+		{% if act.can_render %}<a class="active item" data-tab="text">Text{% if not act.content %} (auto-converted){% endif %}</a>{% endif %}
+		<a class="{% if not act.can_render %}active {% endif %}item" data-tab="download">Download</a>
 		{% if act.metadata.amends or act.metadata.repeals %}<a class="item" data-tab="amends">Amends</a>{% endif %}
 		{% if act.amended_by or act.repealed_by %}<a class="item" data-tab="amended_by">Amended by</a>{% endif %}
 		{% if act.compilations %}<a class="item" data-tab="compilations">Compilations</a>{% endif %}
 		{% if act.metadata.urls %}<a class="item" data-tab="urls">External links</a>{% endif %}
 	</div>
 	
-	{% if act.content.strip()|length > 0 %}
+	{% if act.can_render %}
 		<div class="ui bottom attached active tab segment" data-tab="text">
 			{{ act.render() }}
 		</div>
 	{% endif %}
 	
-	<div class="ui bottom attached {% if act.content.strip()|length == 0 %}active {% endif %}tab segment" data-tab="download">
+	<div class="ui bottom attached {% if not act.can_render %}active {% endif %}tab segment" data-tab="download">
 		<ul class="ui list">
 			{% for format in act.formats %}
-				<li><a href="/legislation/act/{{ act.code }}/download/{{ act.code }}.{{ format}}">
+				<li><a href="/legislation/act/{{ act.code }}/download/{{ act.code }}.{{ format }}">
 					{{ format.upper() }}
 					{% if format == 'md' and act.content.strip()|length == 0 %}
 						(metadata only)
 					{% endif %}
+				</a></li>
+			{% endfor %}
+			{% for format in act.autoconverted.keys() %}
+				<li><a href="/legislation/act/{{ act.code }}/download/{{ act.code }}.auto.{{ format }}">
+					{{ format.upper() }}
+					(auto-converted)
 				</a></li>
 			{% endfor %}
 		</ul>

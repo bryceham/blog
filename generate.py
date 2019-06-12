@@ -33,10 +33,24 @@ class Core:
 		print('Copying {}'.format(output))
 		
 		path = os.path.join(OUT_DIR, output)
+		if path.endswith('/'):
+			path += 'index.html'
 		dirname, _ = os.path.split(path)
 		os.makedirs(dirname, exist_ok=True)
 		
 		shutil.copyfile(source, path)
+	
+	def write(self, output, content):
+		print('Writing {}'.format(output))
+		
+		path = os.path.join(OUT_DIR, output)
+		if path.endswith('/'):
+			path += 'index.html'
+		dirname, _ = os.path.split(path)
+		os.makedirs(dirname, exist_ok=True)
+		
+		with open(path, 'w') as f:
+			print(content, file=f)
 
 core = Core()
 

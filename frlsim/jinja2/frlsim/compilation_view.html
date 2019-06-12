@@ -11,25 +11,31 @@
 	</p>
 	
 	<div class="ui top attached tabular menu">
-		{% if compilation.content.strip()|length > 0 %}<a class="active item" data-tab="text">Text</a>{% endif %}
-		<a class="{% if compilation.content.strip()|length == 0 %}active {% endif %}item" data-tab="download">Download</a>
+		{% if compilation.can_render %}<a class="active item" data-tab="text">Text{% if not compilation.content %} (auto-converted){% endif %}</a>{% endif %}
+		<a class="{% if not compilation.can_render %}active {% endif %}item" data-tab="download">Download</a>
 		{% if compilation.metadata.urls %}<a class="item" data-tab="urls">External links</a>{% endif %}
 	</div>
 	
-	{% if compilation.content.strip()|length > 0 %}
+	{% if compilation.can_render %}
 		<div class="ui bottom attached active tab segment" data-tab="text">
 			{{ compilation.render() }}
 		</div>
 	{% endif %}
 	
-	<div class="ui bottom attached {% if compilation.content.strip()|length == 0 %}active {% endif %}tab segment" data-tab="download">
+	<div class="ui bottom attached {% if not compilation.can_render %}active {% endif %}tab segment" data-tab="download">
 		<ul class="ui list">
 			{% for format in compilation.formats %}
-				<li><a href="/legislation/compilation/{{ compilation.code }}/download/{{ compilation.code }}.{{ format}}">
+				<li><a href="/legislation/compilation/{{ compilation.code }}/download/{{ compilation.code }}.{{ format }}">
 					{{ format.upper() }}
 					{% if format == 'md' and compilation.content.strip()|length == 0 %}
 						(metadata only)
 					{% endif %}
+				</a></li>
+			{% endfor %}
+			{% for format in compilation.autoconverted.keys() %}
+				<li><a href="/legislation/compilation/{{ compilation.code }}/download/{{ compilation.code }}.auto.{{ format }}">
+					{{ format.upper() }}
+					(auto-converted)
 				</a></li>
 			{% endfor %}
 		</ul>
