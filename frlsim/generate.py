@@ -66,7 +66,7 @@ class Act:
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
 			self.autoconverted['html'] = result.stdout
 		elif 'pdf' in formats:
-			args = ['pdftotext', os.path.join('data/acts', self.code + '.pdf'), '-']
+			args = ['pdftotext', '-layout', os.path.join('data/acts', self.code + '.pdf'), '-']
 			print('Running {}'.format(' '.join(args)))
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
 			self.autoconverted['txt'] = result.stdout
@@ -126,7 +126,7 @@ class Compilation:
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
 			self.autoconverted['html'] = result.stdout
 		elif 'pdf' in formats:
-			args = ['pdftotext', os.path.join('data/compilations', self.code + '.pdf'), '-']
+			args = ['pdftotext', '-layout', os.path.join('data/compilations', self.code + '.pdf'), '-']
 			print('Running {}'.format(' '.join(args)))
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
 			self.autoconverted['txt'] = result.stdout
