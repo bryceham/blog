@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "frlsim/base.html" %}
 
 {% block title %}{{ act.metadata.title }}{% endblock %}
 
@@ -26,7 +26,7 @@
 	<div class="ui bottom attached {% if act.content.strip()|length == 0 %}active {% endif %}tab segment" data-tab="download">
 		<ul class="ui list">
 			{% for format in act.formats %}
-				<li><a href="{{ url_for('.act_download', code=act.code, format=format) }}">
+				<li><a href="/legislation/act/{{ act.code }}/download/{{ act.code }}.{{ format}}">
 					{{ format.upper() }}
 					{% if format == 'md' and act.content.strip()|length == 0 %}
 						(metadata only)

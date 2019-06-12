@@ -42,3 +42,10 @@ def generate(core):
 			acts.append(Act.from_file(filename[:-3]))
 	
 	core.render('legislation/index.html', 'frlsim/index.html', acts=acts)
+	
+	# Act
+	
+	for act in acts:
+		core.render('legislation/act/{}/index.html'.format(act.code), 'frlsim/act_view.html', act=act)
+		for format in act.formats:
+			core.copy('legislation/act/{0}/download/{0}.{1}'.format(act.code, format), 'data/acts/{}.{}'.format(act.code, format))
