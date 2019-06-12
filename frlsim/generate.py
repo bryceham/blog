@@ -34,18 +34,20 @@ class Act:
 		return cls(code, data.metadata, data.content)
 
 def generate(core):
-	# Index
+	# Indexes
 	
 	acts = []
 	for filename in sorted(os.listdir('data/acts')):
 		if filename.endswith('.md'):
 			acts.append(Act.from_file(filename[:-3]))
 	
-	core.render('legislation/index.html', 'frlsim/index.html', acts=acts)
+	core.render('legislation/', 'frlsim/index.html')
+	core.render('legislation/acts/bydate/', 'frlsim/acts_bydate.html', acts=acts)
+	core.render('legislation/acts/bytitle/', 'frlsim/acts_bytitle.html', acts=acts)
 	
 	# Act
 	
 	for act in acts:
-		core.render('legislation/act/{}/index.html'.format(act.code), 'frlsim/act_view.html', act=act)
+		core.render('legislation/act/{}/'.format(act.code), 'frlsim/act_view.html', act=act)
 		for format in act.formats:
 			core.copy('legislation/act/{0}/download/{0}.{1}'.format(act.code, format), 'data/acts/{}.{}'.format(act.code, format))

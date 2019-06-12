@@ -5,8 +5,7 @@
 {% block content %}
 	<h1>Acts (as made)</h1>
 	<ul class="ui list">
-		{% for act in acts %}
-			<li><a href="/legislation/act/{{ act.code }}">{{ act.metadata.title }}</a></li>
-		{% endfor %}
+		<li><a href="/legislation/acts/bydate">By date and number</a></li>
+		<li><a href="/legislation/acts/bytitle">By short title</a></li>
 	</ul>
 {% endblock %}

@@ -18,6 +18,8 @@ class Core:
 		print('Rendering {}'.format(output))
 		
 		path = os.path.join(OUT_DIR, output)
+		if path.endswith('/'):
+			path += 'index.html'
 		dirname, _ = os.path.split(path)
 		os.makedirs(dirname, exist_ok=True)
 		
