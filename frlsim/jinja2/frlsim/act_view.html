@@ -9,11 +9,14 @@
 		Act No. {{ act.number }} of {{ act.year }}.
 		{% if act.metadata.introducer %}Introduced by <a href="https://www.reddit.com/u/{{ act.metadata.introducer }}">/u/{{ act.metadata.introducer }}</a>.{% endif %}
 		Assented to {{ act.metadata.assent }}.
+		{% if act.repealed_by %}Repealed by <a href="/legislation/act/{{ act.repealed_by[0].code }}">{{ act.repealed_by[0].metadata.title }}</a>.{% endif %}
 	</p>
 	
 	<div class="ui top attached tabular menu">
 		{% if act.content.strip()|length > 0 %}<a class="active item" data-tab="text">Text</a>{% endif %}
 		<a class="{% if act.content.strip()|length == 0 %}active {% endif %}item" data-tab="download">Download</a>
+		{% if act.metadata.amends or act.metadata.repeals %}<a class="item" data-tab="amends">Amends</a>{% endif %}
+		{% if act.amended_by or act.repealed_by %}<a class="item" data-tab="amended_by">Amended by</a>{% endif %}
 		{% if act.metadata.urls %}<a class="item" data-tab="urls">External links</a>{% endif %}
 	</div>
 	
@@ -36,13 +39,58 @@
 		</ul>
 	</div>
 	
+	{% if act.metadata.amends or act.metadata.repeals %}
+		<div class="ui bottom attached tab segment" data-tab="amends">
+			{% macro amends_list(list) %}
+				<ul class="ui list">
+					{% for entry in list %}
+						{% if entry.split()|length == 1 %}
+							<li><a href="/legislation/act/{{ entry }}">{{ acts_bycode[entry].metadata.title }}</a></li>
+						{% else %}
+							<li><a href="https://www.legislation.gov.au/Search/{{ entry }}">{{ entry }}</a></li>
+						{% endif %}
+					{% endfor %}
+				</ul>
+			{% endmacro %}
+			{% if act.metadata.amends %}
+				<h2>Amends</h2>
+				{{ amends_list(act.metadata.amends) }}
+			{% endif %}
+			{% if act.metadata.repeals %}
+				<h2>Repeals</h2>
+				{{ amends_list(act.metadata.repeals) }}
+			{% endif %}
+		</div>
+	{% endif %}
+	
+	{% if act.amended_by or act.repealed_by %}
+		<div class="ui bottom attached tab segment" data-tab="amended_by">
+			{% if act.amended_by %}
+				<h2>Amended by</h2>
+				<ul class="ui list">
+					{% for entry in act.amended_by %}
+						<li><a href="/legislation/act/{{ entry.code }}">{{ entry.metadata.title }}</a></li>
+					{% endfor %}
+				</ul>
+			{% endif %}
+			{% if act.repealed_by %}
+				<h2>Repealed by</h2>
+				<ul class="ui list">
+					{% for entry in act.repealed_by %}
+						<li><a href="/legislation/act/{{ entry.code }}">{{ entry.metadata.title }}</a></li>
+					{% endfor %}
+				</ul>
+			{% endif %}
+		</div>
+	{% endif %}
+	
 	{% if act.metadata.urls %}
 		<div class="ui bottom attached tab segment" data-tab="urls">
 			<ul class="ui list">
-			{% for url in act.metadata.urls %}
-				<li><a href="{{ url }}">{{ url }}</a></li>
-			{% endfor %}
-		</ul>
+				{% for url in act.metadata.urls %}
+					<li><a href="{{ url }}">{{ url }}</a></li>
+				{% endfor %}
+			</ul>
 		</div>
 	{% endif %}
 {% endblock %}
