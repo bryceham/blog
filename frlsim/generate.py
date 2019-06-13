@@ -82,7 +82,7 @@ class Document:
 			with open(out_file, 'w') as f:
 				print(result.stdout, file=f)
 		
-		self.autoconverted['html'] = out_file
+		self.autoconverted[out_format] = out_file
 		
 		return out_format
 	
