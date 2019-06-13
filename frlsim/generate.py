@@ -1,4 +1,5 @@
 import frontmatter
+import hashlib
 from jinja2 import Markup
 from markdown import markdown
 import os
@@ -44,30 +45,46 @@ class Document:
 		if self.content:
 			return Markup(markdown(self.content))
 		if 'html' in self.autoconverted:
-			return Markup(markdown(self.autoconverted['html']))
+			with open(self.autoconverted['html'], 'r') as f:
+				return Markup(f.read())
 		if 'md' in self.autoconverted:
-			return Markup(markdown(self.autoconverted['md']))
+			with open(self.autoconverted['md'], 'r') as f:
+				return Markup(markdown(f.read()))
 		if 'txt' in self.autoconverted:
-			return Markup('<pre>' + self.autoconverted['txt'] + '</pre>')
+			with open(self.autoconverted['txt'], 'r') as f:
+				return Markup('<pre>' + f.read() + '</pre>')
 		return None
 	
 	def autoconvert(self):
 		formats = self.formats
 		if 'docx' in formats:
 			args = ['pandoc', os.path.join('data', self.FOLDER_NAME, self.code + '.docx'), '-t', 'html']
-			print('Running {}'.format(' '.join(args)))
-			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			self.autoconverted['html'] = result.stdout
+			out_format = 'html'
 		elif 'odt' in formats:
 			args = ['pandoc', os.path.join('data', self.FOLDER_NAME, self.code + '.odt'), '-t', 'html']
-			print('Running {}'.format(' '.join(args)))
-			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			self.autoconverted['html'] = result.stdout
+			out_format = 'html'
 		elif 'pdf' in formats:
 			args = ['pdftotext', '-layout', os.path.join('data', self.FOLDER_NAME, self.code + '.pdf'), '-']
+			out_format = 'txt'
+		else:
+			return None
+		
+		m = hashlib.sha256()
+		m.update(' '.join(args).encode('utf-8'))
+		out_file = os.path.join('cache', self.code + '.' + m.hexdigest() + '.' + out_format)
+		os.makedirs(os.path.dirname(out_file), exist_ok=True)
+		
+		if os.path.exists(out_file):
+			print('Using cached {} for {}'.format(out_file, ' '.join(args)))
+		else:
 			print('Running {}'.format(' '.join(args)))
 			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			self.autoconverted['txt'] = result.stdout
+			with open(out_file, 'w') as f:
+				print(result.stdout, file=f)
+		
+		self.autoconverted['html'] = out_file
+		
+		return out_format
 	
 	@classmethod
 	def from_file(cls, code):
@@ -154,8 +171,8 @@ def generate(core):
 		core.render('legislation/act/{}/'.format(act.code), 'frlsim/act_view.html', act=act, acts_bycode=acts_bycode)
 		for format in act.formats:
 			core.copy('legislation/act/{0}/download/{0}.{1}'.format(act.code, format), 'data/acts/{}.{}'.format(act.code, format))
-		for format, content in act.autoconverted.items():
-			core.write('legislation/act/{0}/download/{0}.auto.{1}'.format(act.code, format), content)
+		for format, out_file in act.autoconverted.items():
+			core.copy('legislation/act/{0}/download/{0}.auto.{1}'.format(act.code, format), out_file)
 	
 	# Compilation
 	
@@ -163,5 +180,5 @@ def generate(core):
 		core.render('legislation/compilation/{}/'.format(compilation.code), 'frlsim/compilation_view.html', compilation=compilation)
 		for format in compilation.formats:
 			core.copy('legislation/compilation/{0}/download/{0}.{1}'.format(compilation.code, format), 'data/compilations/{}.{}'.format(compilation.code, format))
-		for format, content in compilation.autoconverted.items():
-			core.write('legislation/compilation/{0}/download/{0}.auto.{1}'.format(compilation.code, format), content)
+		for format, out_file in compilation.autoconverted.items():
+			core.copy('legislation/compilation/{0}/download/{0}.auto.{1}'.format(compilation.code, format), out_file)

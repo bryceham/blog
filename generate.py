@@ -20,8 +20,7 @@ class Core:
 		path = os.path.join(OUT_DIR, output)
 		if path.endswith('/'):
 			path += 'index.html'
-		dirname, _ = os.path.split(path)
-		os.makedirs(dirname, exist_ok=True)
+		os.makedirs(os.path.dirname(path), exist_ok=True)
 		
 		with open(path, 'w') as f:
 			print(self.env.get_template(template).render(**kwargs), file=f)
@@ -35,8 +34,7 @@ class Core:
 		path = os.path.join(OUT_DIR, output)
 		if path.endswith('/'):
 			path += 'index.html'
-		dirname, _ = os.path.split(path)
-		os.makedirs(dirname, exist_ok=True)
+		os.makedirs(os.path.dirname(path), exist_ok=True)
 		
 		shutil.copyfile(source, path)
 	
@@ -46,8 +44,7 @@ class Core:
 		path = os.path.join(OUT_DIR, output)
 		if path.endswith('/'):
 			path += 'index.html'
-		dirname, _ = os.path.split(path)
-		os.makedirs(dirname, exist_ok=True)
+		os.makedirs(os.path.dirname(path), exist_ok=True)
 		
 		with open(path, 'w') as f:
 			print(content, file=f)
