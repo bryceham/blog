@@ -100,6 +100,7 @@ class Act(Document):
 		self.amended_by = []
 		self.repealed_by = []
 		self.compilations = []
+		self.instruments = []
 
 class Compilation(Document):
 	FOLDER_NAME = 'compilations'
@@ -116,6 +117,23 @@ class Compilation(Document):
 		compilation.principal = acts_bycode[compilation.metadata['principal']]
 		compilation.upto = acts_bycode[compilation.metadata['upto']]
 		return compilation
+
+class Instrument(Document):
+	FOLDER_NAME = 'instruments'
+	
+	def __init__(self, code=None, metadata=None, content=None):
+		super().__init__(code, metadata, content)
+		
+		self.made_under = None
+		self.amended_by = []
+		self.repealed_by = []
+	
+	@classmethod
+	def from_file(cls, code, acts_bycode):
+		instrument = super().from_file(code)
+		if instrument.metadata['made_under'] in acts_bycode:
+			instrument.made_under = acts_bycode[instrument.metadata['made_under']]
+		return instrument
 
 def generate(core):
 	# Read Acts
@@ -149,6 +167,7 @@ def generate(core):
 		if filename.endswith('.md'):
 			compilation = Compilation.from_file(filename[:-3], acts_bycode)
 			compilations.append(compilation)
+			acts_bycode[compilation.code] = compilation
 			
 			# Convert to text
 			if not compilation.content:
@@ -157,6 +176,31 @@ def generate(core):
 	for compilation in compilations:
 		compilation.principal.compilations.append(compilation)
 	
+	# Read Instruments
+	
+	instruments = []
+	for filename in sorted(os.listdir(os.path.join('data', 'instruments'))):
+		if filename.endswith('.md'):
+			instrument = Instrument.from_file(filename[:-3], acts_bycode)
+			instruments.append(instrument)
+			acts_bycode[instrument.code] = instrument
+			
+			# Convert to text
+			if not instrument.content:
+				instrument.autoconvert()
+	
+	for instrument in instruments:
+		if instrument.made_under:
+			instrument.made_under.instruments.append(instrument)
+		if 'amends' in instrument.metadata:
+			for reference in instrument.metadata['amends']:
+				if len(reference.split()) == 1:
+					acts_bycode[reference].amended_by.append(instrument)
+		if 'repeals' in instrument.metadata:
+			for reference in instrument.metadata['repeals']:
+				if len(reference.split()) == 1:
+					acts_bycode[reference].repealed_by.append(instrument)
+	
 	# Indexes
 	
 	core.render('legislation/', 'frlsim/index.html')
@@ -164,6 +208,8 @@ def generate(core):
 	core.render('legislation/acts/bytitle/', 'frlsim/acts_bytitle.html', acts=acts)
 	core.render('legislation/acts/inforce/bytitle/', 'frlsim/acts_inforce_bytitle.html', acts=[act for act in acts if not act.repealed_by])
 	core.render('legislation/acts/compilations/bytitle/', 'frlsim/acts_compilations_bytitle.html', compilations=compilations)
+	core.render('legislation/instruments/bydate/', 'frlsim/instruments_bydate.html', instruments=instruments)
+	core.render('legislation/instruments/bytitle/', 'frlsim/instruments_bytitle.html', instruments=instruments)
 	
 	# Act
 	
@@ -182,3 +228,12 @@ def generate(core):
 			core.copy('legislation/compilation/{0}/download/{0}.{1}'.format(compilation.code, format), 'data/compilations/{}.{}'.format(compilation.code, format))
 		for format, out_file in compilation.autoconverted.items():
 			core.copy('legislation/compilation/{0}/download/{0}.auto.{1}'.format(compilation.code, format), out_file)
+	
+	# Instrument
+	
+	for instrument in instruments:
+		core.render('legislation/instrument/{}/'.format(instrument.code), 'frlsim/instrument_view.html', instrument=instrument, acts_bycode=acts_bycode)
+		for format in instrument.formats:
+			core.copy('legislation/instrument/{0}/download/{0}.{1}'.format(instrument.code, format), 'data/instruments/{}.{}'.format(instrument.code, format))
+		for format, out_file in instrument.autoconverted.items():
+			core.copy('legislation/instrument/{0}/download/{0}.auto.{1}'.format(instrument.code, format), out_file)

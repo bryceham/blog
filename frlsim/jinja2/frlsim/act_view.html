@@ -18,6 +18,7 @@
 		{% if act.metadata.amends or act.metadata.repeals %}<a class="item" data-tab="amends">Amends</a>{% endif %}
 		{% if act.amended_by or act.repealed_by %}<a class="item" data-tab="amended_by">Amended by</a>{% endif %}
 		{% if act.compilations %}<a class="item" data-tab="compilations">Compilations</a>{% endif %}
+		{% if act.instruments %}<a class="item" data-tab="instruments">Instruments</a>{% endif %}
 		{% if act.metadata.urls %}<a class="item" data-tab="urls">External links</a>{% endif %}
 	</div>
 	
@@ -96,6 +97,16 @@
 			<ul class="ui list">
 				{% for compilation in act.compilations %}
 					<li><a href="/legislation/compilation/{{ compilation.code }}">Up to the {{ compilation.upto.metadata.title }}</a></li>
+				{% endfor %}
+			</ul>
+		</div>
+	{% endif %}
+	
+	{% if act.instruments %}
+		<div class="ui bottom attached tab segment" data-tab="instruments">
+			<ul class="ui list">
+				{% for instrument in act.instruments %}
+					<li><a href="/legislation/instrument/{{ instrument.code }}">{{ instrument.metadata.title }}</a></li>
 				{% endfor %}
 			</ul>
 		</div>
