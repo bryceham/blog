@@ -58,10 +58,10 @@ class Document:
 	def autoconvert(self):
 		formats = self.formats
 		if 'docx' in formats:
-			args = ['pandoc', os.path.join('data', self.FOLDER_NAME, self.code + '.docx'), '-t', 'html']
+			args = ['pandoc', os.path.join('data', self.FOLDER_NAME, self.code + '.docx'), '-t', 'html5', '--self-contained']
 			out_format = 'html'
 		elif 'odt' in formats:
-			args = ['pandoc', os.path.join('data', self.FOLDER_NAME, self.code + '.odt'), '-t', 'html']
+			args = ['pandoc', os.path.join('data', self.FOLDER_NAME, self.code + '.odt'), '-t', 'html5', '--self-contained']
 			out_format = 'html'
 		elif 'pdf' in formats:
 			args = ['pdftotext', '-layout', os.path.join('data', self.FOLDER_NAME, self.code + '.pdf'), '-']
