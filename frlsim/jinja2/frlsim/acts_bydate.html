@@ -1,9 +1,9 @@
 {% extends "frlsim/base.html" %}
 
-{% block title %}Acts by date and number{% endblock %}
+{% block title %}Acts by year and number{% endblock %}
 
 {% block content %}
-	<h1>Acts by date and number</h1>
+	<h1>Acts by year and number</h1>
 	
 	{% for year, year_acts in acts|groupby('year') %}
 		<h2>{{ year }}</h2>
