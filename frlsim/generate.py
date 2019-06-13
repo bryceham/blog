@@ -52,7 +52,7 @@ class Document:
 				return Markup(markdown(f.read()))
 		if 'txt' in self.autoconverted:
 			with open(self.autoconverted['txt'], 'r') as f:
-				return Markup('<pre>' + f.read() + '</pre>')
+				return Markup('<pre style="max-height: 80vh; overflow: scroll;">' + f.read() + '</pre>')
 		return None
 	
 	def autoconvert(self):
