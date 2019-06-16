@@ -15,7 +15,7 @@
 		{% if instrument.metadata.maker %}Made by <a href="https://www.reddit.com/u/{{ instrument.metadata.maker }}">/u/{{ instrument.metadata.maker }}</a>.{% endif %}
 		Made {{ instrument.metadata.made }}.
 		{% if instrument.repealed_by %}Repealed by <a href="/legislation/instrument/{{ instrument.repealed_by[0].code }}">{{ instrument.repealed_by[0].metadata.title }}</a>.{% endif %}
-		{% if instrument.metadata.disallowed %}Disallowed {{ instrument.metadata.disallowed }}{% endif %}
+		{% if instrument.metadata.disallowed %}Disallowed {{ instrument.metadata.disallowed }}.{% endif %}
 	</p>
 	
 	<div class="ui top attached tabular menu">
