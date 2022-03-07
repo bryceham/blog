@@ -165,9 +165,9 @@ def generate(core):
 	compilations = []
 	for filename in sorted(os.listdir(os.path.join('data', 'compilations'))):
 		if filename.endswith('.md'):
-			compilation = Compilation.from_file(filename[:-3], acts_bycode)
+			compilation = Compilation.from_file(filename[:-3], books_bycode)
 			compilations.append(compilation)
-			acts_bycode[compilation.code] = compilation
+			book_bycode[compilation.code] = compilation
 			
 			# Convert to text
 			if not compilation.content:
@@ -181,9 +181,9 @@ def generate(core):
 	instruments = []
 	for filename in sorted(os.listdir(os.path.join('data', 'instruments'))):
 		if filename.endswith('.md'):
-			instrument = Instrument.from_file(filename[:-3], acts_bycode)
+			instrument = Instrument.from_file(filename[:-3], books_bycode)
 			instruments.append(instrument)
-			acts_bycode[instrument.code] = instrument
+			books_bycode[instrument.code] = instrument
 			
 			# Convert to text
 			if not instrument.content:
@@ -195,11 +195,11 @@ def generate(core):
 		if 'amends' in instrument.metadata:
 			for reference in instrument.metadata['amends']:
 				if len(reference.split()) == 1:
-					acts_bycode[reference].amended_by.append(instrument)
+					books_bycode[reference].amended_by.append(instrument)
 		if 'repeals' in instrument.metadata:
 			for reference in instrument.metadata['repeals']:
 				if len(reference.split()) == 1:
-					acts_bycode[reference].repealed_by.append(instrument)
+					books_bycode[reference].repealed_by.append(instrument)
 	
 	# Indexes
 	
@@ -216,9 +216,9 @@ def generate(core):
 	for book in books:
 		core.render('book/{}/'.format(book.code), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
 		for format in book.formats:
-			core.copy('book/{0}/download/{0}.{1}'.format(book.code, format), 'data/books/{}.{}'.format(act.code, format))
+			core.copy('book/{0}/download/{0}.{1}'.format(book.code, format), 'data/books/{}.{}'.format(book.code, format))
 		for format, out_file in book.autoconverted.items():
-			core.copy('act/{0}/download/{0}.auto.{1}'.format(book.code, format), out_file)
+			core.copy('book/{0}/download/{0}.auto.{1}'.format(book.code, format), out_file)
 	
 	# Compilation
 	
