@@ -167,7 +167,7 @@ def generate(core):
 		if filename.endswith('.md'):
 			compilation = Compilation.from_file(filename[:-3], books_bycode)
 			compilations.append(compilation)
-			book_bycode[compilation.code] = compilation
+			books_bycode[compilation.code] = compilation
 			
 			# Convert to text
 			if not compilation.content:
