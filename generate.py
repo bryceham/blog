@@ -4,7 +4,7 @@ import importlib
 import os
 import shutil
 
-APPS = ['aussim', 'frlsim']
+APPS = ['frlsim']
 OUT_DIR = 'public'
 
 class Core:

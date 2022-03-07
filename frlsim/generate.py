@@ -203,13 +203,13 @@ def generate(core):
 	
 	# Indexes
 	
-	core.render('legislation/', 'frlsim/index.html')
-	core.render('legislation/acts/bydate/', 'frlsim/acts_bydate.html', acts=acts)
-	core.render('legislation/acts/bytitle/', 'frlsim/acts_bytitle.html', acts=acts)
-	core.render('legislation/acts/inforce/bytitle/', 'frlsim/acts_inforce_bytitle.html', acts=[act for act in acts if not act.repealed_by])
-	core.render('legislation/acts/compilations/bytitle/', 'frlsim/acts_compilations_bytitle.html', compilations=compilations)
-	core.render('legislation/instruments/bydate/', 'frlsim/instruments_bydate.html', instruments=instruments)
-	core.render('legislation/instruments/bytitle/', 'frlsim/instruments_bytitle.html', instruments=instruments)
+	core.render('/', 'frlsim/index.html')
+	core.render('acts/bydate/', 'frlsim/acts_bydate.html', acts=acts)
+	core.render('acts/bytitle/', 'frlsim/acts_bytitle.html', acts=acts)
+	core.render('acts/inforce/bytitle/', 'frlsim/acts_inforce_bytitle.html', acts=[act for act in acts if not act.repealed_by])
+	core.render('acts/compilations/bytitle/', 'frlsim/acts_compilations_bytitle.html', compilations=compilations)
+	core.render('instruments/bydate/', 'frlsim/instruments_bydate.html', instruments=instruments)
+	core.render('instruments/bytitle/', 'frlsim/instruments_bytitle.html', instruments=instruments)
 	
 	# Act
 	
