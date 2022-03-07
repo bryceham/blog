@@ -5,7 +5,7 @@
 {% block content %}
 	<h1>Books by genre</h1>
 	
-	{% for genre, genre_books in books|groupby('metadata.genre') %}
+	{% for genre, genre_books in books|groupby('genre') %}
 		<h2>{{ genre }}</h2>
 		<ul class="ui list">
 			{% for book in genre_books %}

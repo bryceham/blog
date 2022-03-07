@@ -24,6 +24,12 @@ class Document:
 		if 'year' in self.metadata:
 			return self.metadata['year']
 		return int(self.code[1:5])
+
+	@property
+	def genre(self):
+		if 'genre' in self.metadata:
+			return self.metadata['genre']
+		return "No genre"
 	
 	@property
 	def formats(self):
