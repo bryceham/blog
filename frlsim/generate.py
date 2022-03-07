@@ -207,9 +207,9 @@ def generate(core):
 	core.render('acts/bydate/', 'frlsim/acts_bydate.html', books=books)
 	core.render('acts/bytitle/', 'frlsim/acts_bytitle.html', books=books)
 	core.render('acts/inforce/bytitle/', 'frlsim/acts_inforce_bytitle.html', books=[book for book in books if not book.repealed_by])
-	core.render('acts/compilations/bytitle/', 'frlsim/acts_compilations_bytitle.html', compilations=compilations)
-	core.render('instruments/bydate/', 'frlsim/instruments_bydate.html', instruments=instruments)
-	core.render('instruments/bytitle/', 'frlsim/instruments_bytitle.html', instruments=instruments)
+	# core.render('acts/compilations/bytitle/', 'frlsim/acts_compilations_bytitle.html', compilations=compilations)
+	# core.render('instruments/bydate/', 'frlsim/instruments_bydate.html', instruments=instruments)
+	# core.render('instruments/bytitle/', 'frlsim/instruments_bytitle.html', instruments=instruments)
 	
 	# Books
 	
@@ -222,18 +222,18 @@ def generate(core):
 	
 	# Compilation
 	
-	for compilation in compilations:
-		core.render('legislation/compilation/{}/'.format(compilation.code), 'frlsim/compilation_view.html', compilation=compilation)
-		for format in compilation.formats:
-			core.copy('legislation/compilation/{0}/download/{0}.{1}'.format(compilation.code, format), 'data/compilations/{}.{}'.format(compilation.code, format))
-		for format, out_file in compilation.autoconverted.items():
-			core.copy('legislation/compilation/{0}/download/{0}.auto.{1}'.format(compilation.code, format), out_file)
+	# for compilation in compilations:
+	# 	core.render('legislation/compilation/{}/'.format(compilation.code), 'frlsim/compilation_view.html', compilation=compilation)
+	# 	for format in compilation.formats:
+	# 		core.copy('legislation/compilation/{0}/download/{0}.{1}'.format(compilation.code, format), 'data/compilations/{}.{}'.format(compilation.code, format))
+	# 	for format, out_file in compilation.autoconverted.items():
+	# 		core.copy('legislation/compilation/{0}/download/{0}.auto.{1}'.format(compilation.code, format), out_file)
 	
 	# Instrument
 	
-	for instrument in instruments:
-		core.render('legislation/instrument/{}/'.format(instrument.code), 'frlsim/instrument_view.html', instrument=instrument, books_bycode=books_bycode)
-		for format in instrument.formats:
-			core.copy('legislation/instrument/{0}/download/{0}.{1}'.format(instrument.code, format), 'data/instruments/{}.{}'.format(instrument.code, format))
-		for format, out_file in instrument.autoconverted.items():
-			core.copy('legislation/instrument/{0}/download/{0}.auto.{1}'.format(instrument.code, format), out_file)
+	# for instrument in instruments:
+	# 	core.render('legislation/instrument/{}/'.format(instrument.code), 'frlsim/instrument_view.html', instrument=instrument, books_bycode=books_bycode)
+	# 	for format in instrument.formats:
+	# 		core.copy('legislation/instrument/{0}/download/{0}.{1}'.format(instrument.code, format), 'data/instruments/{}.{}'.format(instrument.code, format))
+	# 	for format, out_file in instrument.autoconverted.items():
+	# 		core.copy('legislation/instrument/{0}/download/{0}.auto.{1}'.format(instrument.code, format), out_file)
