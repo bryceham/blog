@@ -16,11 +16,13 @@
 						<div class="description">
 							Elliot Fu is a film-maker from New York.
 						</div>
-						{% if book.metadata.rating %}<div class="extra content">
-							Rating:
-							<div class="ui star rating" data-max-rating="5" data-rating="{{ book.metadata.rating }}"></div>
-						</div>{% endif %}
 					</div>
+					{% if book.metadata.rating %}
+						<div class="extra content">
+							Rating:
+							<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.rating }}"></div>
+						</div>
+					{% endif %}
 				</a>
 			{% endfor %}
 		</div>
