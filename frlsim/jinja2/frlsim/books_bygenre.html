@@ -8,7 +8,7 @@
 	{% for genre, genre_books in books|groupby('genre') %}
 		<h2>{{ genre }}</h2>
 		<div class="ui three stackable cards">
-			{% for book in letter_books %}
+			{% for book in genre_books %}
 				<a class="ui card" href="/library/book/{{ book.code }}">
 					<div class="content">
 						<div class="header">{{ book.metadata.title }}</div>
