@@ -7,10 +7,30 @@
 	
 	{% for genre, genre_books in books|groupby('genre') %}
 		<h2>{{ genre }}</h2>
-		<ul class="ui list">
-			{% for book in genre_books %}
-				<li><a href="/legislation/book/{{ book.code }}">No. {{ book.number }}: {{ book.metadata.title }}</a></li>
+		<div class="ui three stackable cards">
+			{% for book in letter_books %}
+				<a class="ui card" href="/library/book/{{ book.code }}">
+					<div class="content">
+						<div class="header">{{ book.metadata.title }}</div>
+						{% if book.metadata.author %}<div class="meta">{{ book.metadata.author }}</div>{% endif %}
+						<div class="description">
+							{% if book.metadata.genre %}<strong>Genre:</strong> {{ book.metadata.genre }}{% endif %}
+							{% if book.year %}<br><strong>Year:</strong> {{ book.year }}{% endif %}
+						</div>
+					</div>
+					<div class="extra content">
+					{% if book.metadata.xanthe_rating %}
+						Xanthe:
+						<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.xanthe_rating }}"></div>
+					{% endif %}
+					{% if book.metadata.bryce_rating %}
+					<br>
+						Bryce:
+						<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.bryce_rating }}"></div>
+					{% endif %}
+					</div>
+				</a>
 			{% endfor %}
-		</ul>
+		</div>
 	{% endfor %}
 {% endblock %}
