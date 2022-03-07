@@ -7,10 +7,25 @@
 	
 	{% for letter, letter_books in books|sort(attribute='metadata.title')|groupby('metadata.title.0') %}
 		<h2>{{ letter }}</h2>
-		<ul class="ui list">
+		<div class="ui cards">
 			{% for book in letter_books %}
-				<li><a href="/legislation/book/{{ book.code }}">{{ book.metadata.title }}</a></li>
+				<li></li>
+				<a href="/library/book/{{ book.code }}">
+					<div class="card">
+						<div class="content">
+							<div class="header">{{ book.metadata.title }}</div>
+							{% if book.metadata.genre %}<div class="meta">{{ book.metadata.genre }}</div>{% endif %}
+							<div class="description">
+								Elliot Fu is a film-maker from New York.
+							</div>
+							{% if book.metadata.rating %}<div class="extra">
+								Rating:
+								<div class="ui star rating" data-rating="{{ book.metadata.rating }}"></div>
+							</div>{% endif %}
+						</div>
+					</div>
+				</a>
 			{% endfor %}
-		</ul>
+		</div>
 	{% endfor %}
 {% endblock %}
