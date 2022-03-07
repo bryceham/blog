@@ -12,18 +12,19 @@
 				<a class="ui card" href="/library/book/{{ book.code }}">
 					<div class="content">
 						<div class="header">{{ book.metadata.title }}</div>
-						{% if book.metadata.genre %}<div class="meta">{{ book.metadata.genre }}</div>{% endif %}
+						{% if book.metadata.author %}<div class="meta">{{ book.metadata.author }}</div>{% endif %}
 						<div class="description">
-							Elliot Fu is a film-maker from New York.
+							{% if book.metadata.genre %}Genre: {{ book.metadata.genre }}{% endif %}
 						</div>
 					</div>
 					<div class="extra content">
 					{% if book.metadata.xanthe_rating %}
-						Xanthe's Rating:
+						Xanthe:
 						<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.xanthe_rating }}"></div>
 					{% endif %}
 					{% if book.metadata.bryce_rating %}
-						Bryce's Rating:
+					<br>
+						Bryce:
 						<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.bryce_rating }}"></div>
 					{% endif %}
 					</div>
