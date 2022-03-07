@@ -1,0 +1,16 @@
+{% extends "frlsim/base.html" %}
+
+{% block title %}Books by genre{% endblock %}
+
+{% block content %}
+	<h1>Books by genre</h1>
+	
+	{% for genre, genre_books in books|groupby('metadata.genre') %}
+		<h2>{{ genre }}</h2>
+		<ul class="ui list">
+			{% for book in genre_books %}
+				<li><a href="/legislation/book/{{ book.code }}">No. {{ book.number }}: {{ book.metadata.title }}</a></li>
+			{% endfor %}
+		</ul>
+	{% endfor %}
+{% endblock %}
