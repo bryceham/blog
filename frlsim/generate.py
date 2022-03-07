@@ -17,13 +17,13 @@ class Document:
 	def number(self):
 		if 'number' in self.metadata:
 			return self.metadata['number']
-		return int(self.code[-5:])
+		return int(self.code[1:4])
 	
 	@property
 	def year(self):
 		if 'year' in self.metadata:
 			return self.metadata['year']
-		return int(self.code[1:5])
+		return 2022
 
 	@property
 	def genre(self):
@@ -98,7 +98,7 @@ class Document:
 		return cls(code, data.metadata, data.content.strip())
 
 class Book(Document):
-	FOLDER_NAME = 'acts'
+	FOLDER_NAME = 'books'
 	
 	def __init__(self, code=None, metadata=None, content=None):
 		super().__init__(code, metadata, content)
@@ -108,44 +108,11 @@ class Book(Document):
 		self.compilations = []
 		self.instruments = []
 
-class Compilation(Document):
-	FOLDER_NAME = 'compilations'
-	
-	def __init__(self, code=None, metadata=None, content=None):
-		super().__init__(code, metadata, content)
-		
-		self.principal = None
-		self.upto = None
-	
-	@classmethod
-	def from_file(cls, code, books_bycode):
-		compilation = super().from_file(code)
-		compilation.principal = books_bycode[compilation.metadata['principal']]
-		compilation.upto = books_bycode[compilation.metadata['upto']]
-		return compilation
-
-class Instrument(Document):
-	FOLDER_NAME = 'instruments'
-	
-	def __init__(self, code=None, metadata=None, content=None):
-		super().__init__(code, metadata, content)
-		
-		self.made_under = None
-		self.amended_by = []
-		self.repealed_by = []
-	
-	@classmethod
-	def from_file(cls, code, books_bycode):
-		instrument = super().from_file(code)
-		if instrument.metadata['made_under'] in books_bycode:
-			instrument.made_under = books_bycode[instrument.metadata['made_under']]
-		return instrument
-
 def generate(core):
 	# Read Books
 	
 	books = []
-	for filename in sorted(os.listdir(os.path.join('data', 'acts'))):
+	for filename in sorted(os.listdir(os.path.join('data', 'books'))):
 		if filename.endswith('.md'):
 			book = Book.from_file(filename[:-3])
 			books.append(book)
@@ -166,46 +133,6 @@ def generate(core):
 				if len(reference.split()) == 1:
 					books_bycode[reference].repealed_by.append(book)
 	
-	# Read Compilations
-	
-	compilations = []
-	for filename in sorted(os.listdir(os.path.join('data', 'compilations'))):
-		if filename.endswith('.md'):
-			compilation = Compilation.from_file(filename[:-3], books_bycode)
-			compilations.append(compilation)
-			books_bycode[compilation.code] = compilation
-			
-			# Convert to text
-			if not compilation.content:
-				compilation.autoconvert()
-	
-	for compilation in compilations:
-		compilation.principal.compilations.append(compilation)
-	
-	# Read Instruments
-	
-	instruments = []
-	for filename in sorted(os.listdir(os.path.join('data', 'instruments'))):
-		if filename.endswith('.md'):
-			instrument = Instrument.from_file(filename[:-3], books_bycode)
-			instruments.append(instrument)
-			books_bycode[instrument.code] = instrument
-			
-			# Convert to text
-			if not instrument.content:
-				instrument.autoconvert()
-	
-	for instrument in instruments:
-		if instrument.made_under:
-			instrument.made_under.instruments.append(instrument)
-		if 'amends' in instrument.metadata:
-			for reference in instrument.metadata['amends']:
-				if len(reference.split()) == 1:
-					books_bycode[reference].amended_by.append(instrument)
-		if 'repeals' in instrument.metadata:
-			for reference in instrument.metadata['repeals']:
-				if len(reference.split()) == 1:
-					books_bycode[reference].repealed_by.append(instrument)
 	
 	# Indexes
 	
@@ -223,7 +150,7 @@ def generate(core):
 	for book in books:
 		core.render('book/{}/'.format(book.code), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
 		for format in book.formats:
-			core.copy('book/{0}/download/{0}.{1}'.format(book.code, format), 'data/acts/{}.{}'.format(book.code, format))
+			core.copy('book/{0}/download/{0}.{1}'.format(book.code, format), 'data/books/{}.{}'.format(book.code, format))
 		for format, out_file in book.autoconverted.items():
 			core.copy('book/{0}/download/{0}.auto.{1}'.format(book.code, format), out_file)
 	
