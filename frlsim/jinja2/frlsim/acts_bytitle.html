@@ -1,9 +1,9 @@
 {% extends "frlsim/base.html" %}
 
-{% block title %}books by short title{% endblock %}
+{% block title %}Books by title{% endblock %}
 
 {% block content %}
-	<h1>books by short title</h1>
+	<h1>Books by title</h1>
 	
 	{% for letter, letter_books in books|sort(attribute='metadata.title')|groupby('metadata.title.0') %}
 		<h2>{{ letter }}</h2>
@@ -17,12 +17,16 @@
 							Elliot Fu is a film-maker from New York.
 						</div>
 					</div>
-					{% if book.metadata.rating %}
-						<div class="extra content">
-							Rating:
-							<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.rating }}"></div>
-						</div>
+					<div class="extra content">
+					{% if book.metadata.xanthe_rating %}
+						Xanthe's Rating:
+						<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.xanthe_rating }}"></div>
 					{% endif %}
+					{% if book.metadata.bryce_rating %}
+						Bryce's Rating:
+						<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.bryce_rating }}"></div>
+					{% endif %}
+					</div>
 				</a>
 			{% endfor %}
 		</div>
