@@ -158,7 +158,7 @@ def generate(core):
 		if 'repeals' in book.metadata:
 			for reference in book.metadata['repeals']:
 				if len(reference.split()) == 1:
-					books_bycode[reference].repealed_by.append(books)
+					books_bycode[reference].repealed_by.append(book)
 	
 	# Read Compilations
 	
