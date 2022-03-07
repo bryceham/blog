@@ -216,7 +216,7 @@ def generate(core):
 	for book in books:
 		core.render('book/{}/'.format(book.code), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
 		for format in book.formats:
-			core.copy('book/{0}/download/{0}.{1}'.format(book.code, format), 'data/books/{}.{}'.format(book.code, format))
+			core.copy('book/{0}/download/{0}.{1}'.format(book.code, format), 'data/acts/{}.{}'.format(book.code, format))
 		for format, out_file in book.autoconverted.items():
 			core.copy('book/{0}/download/{0}.auto.{1}'.format(book.code, format), out_file)
 	
