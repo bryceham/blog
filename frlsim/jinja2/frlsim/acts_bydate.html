@@ -1,15 +1,15 @@
 {% extends "frlsim/base.html" %}
 
-{% block title %}Acts by year and number{% endblock %}
+{% block title %}books by year and number{% endblock %}
 
 {% block content %}
-	<h1>Acts by year and number</h1>
+	<h1>books by year and number</h1>
 	
-	{% for year, year_acts in acts|groupby('year') %}
+	{% for year, year_books in books|groupby('year') %}
 		<h2>{{ year }}</h2>
 		<ul class="ui list">
-			{% for act in year_acts %}
-				<li><a href="/legislation/act/{{ act.code }}">No. {{ act.number }}: {{ act.metadata.title }}</a></li>
+			{% for book in year_books %}
+				<li><a href="/legislation/book/{{ book.code }}">No. {{ book.number }}: {{ book.metadata.title }}</a></li>
 			{% endfor %}
 		</ul>
 	{% endfor %}

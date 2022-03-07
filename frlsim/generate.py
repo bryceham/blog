@@ -91,7 +91,7 @@ class Document:
 		data = frontmatter.load(os.path.join('data', cls.FOLDER_NAME, code + '.md'))
 		return cls(code, data.metadata, data.content.strip())
 
-class Act(Document):
+class Book(Document):
 	FOLDER_NAME = 'acts'
 	
 	def __init__(self, code=None, metadata=None, content=None):
@@ -136,29 +136,29 @@ class Instrument(Document):
 		return instrument
 
 def generate(core):
-	# Read Acts
+	# Read Books
 	
-	acts = []
+	books = []
 	for filename in sorted(os.listdir(os.path.join('data', 'acts'))):
 		if filename.endswith('.md'):
-			act = Act.from_file(filename[:-3])
-			acts.append(act)
+			book = Book.from_file(filename[:-3])
+			books.append(book)
 			
 			# Convert to text
 			if not act.content:
 				act.autoconvert()
 	
-	acts_bycode = {act.code: act for act in acts}
+	books_bycode = {book.code: book for book in books}
 	
-	for act in acts:
-		if 'amends' in act.metadata:
-			for reference in act.metadata['amends']:
+	for book in books:
+		if 'amends' in book.metadata:
+			for reference in book.metadata['amends']:
 				if len(reference.split()) == 1:
-					acts_bycode[reference].amended_by.append(act)
-		if 'repeals' in act.metadata:
-			for reference in act.metadata['repeals']:
+					books_bycode[reference].amended_by.append(book)
+		if 'repeals' in book.metadata:
+			for reference in book.metadata['repeals']:
 				if len(reference.split()) == 1:
-					acts_bycode[reference].repealed_by.append(act)
+					books_bycode[reference].repealed_by.append(books)
 	
 	# Read Compilations
 	
@@ -203,22 +203,22 @@ def generate(core):
 	
 	# Indexes
 	
-	core.render('/', 'frlsim/index.html')
-	core.render('acts/bydate/', 'frlsim/acts_bydate.html', acts=acts)
-	core.render('acts/bytitle/', 'frlsim/acts_bytitle.html', acts=acts)
-	core.render('acts/inforce/bytitle/', 'frlsim/acts_inforce_bytitle.html', acts=[act for act in acts if not act.repealed_by])
+	core.render('index.html', 'frlsim/index.html')
+	core.render('acts/bydate/', 'frlsim/acts_bydate.html', books=books)
+	core.render('acts/bytitle/', 'frlsim/acts_bytitle.html', books=books)
+	core.render('acts/inforce/bytitle/', 'frlsim/acts_inforce_bytitle.html', books=[book for book in books if not book.repealed_by])
 	core.render('acts/compilations/bytitle/', 'frlsim/acts_compilations_bytitle.html', compilations=compilations)
 	core.render('instruments/bydate/', 'frlsim/instruments_bydate.html', instruments=instruments)
 	core.render('instruments/bytitle/', 'frlsim/instruments_bytitle.html', instruments=instruments)
 	
-	# Act
+	# Books
 	
-	for act in acts:
-		core.render('legislation/act/{}/'.format(act.code), 'frlsim/act_view.html', act=act, acts_bycode=acts_bycode)
-		for format in act.formats:
-			core.copy('legislation/act/{0}/download/{0}.{1}'.format(act.code, format), 'data/acts/{}.{}'.format(act.code, format))
-		for format, out_file in act.autoconverted.items():
-			core.copy('legislation/act/{0}/download/{0}.auto.{1}'.format(act.code, format), out_file)
+	for book in books:
+		core.render('book/{}/'.format(book.code), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
+		for format in book.formats:
+			core.copy('book/{0}/download/{0}.{1}'.format(book.code, format), 'data/books/{}.{}'.format(act.code, format))
+		for format, out_file in book.autoconverted.items():
+			core.copy('act/{0}/download/{0}.auto.{1}'.format(book.code, format), out_file)
 	
 	# Compilation
 	
