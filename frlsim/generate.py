@@ -112,10 +112,10 @@ class Compilation(Document):
 		self.upto = None
 	
 	@classmethod
-	def from_file(cls, code, acts_bycode):
+	def from_file(cls, code, books_bycode):
 		compilation = super().from_file(code)
-		compilation.principal = acts_bycode[compilation.metadata['principal']]
-		compilation.upto = acts_bycode[compilation.metadata['upto']]
+		compilation.principal = books_bycode[compilation.metadata['principal']]
+		compilation.upto = books_bycode[compilation.metadata['upto']]
 		return compilation
 
 class Instrument(Document):
@@ -129,10 +129,10 @@ class Instrument(Document):
 		self.repealed_by = []
 	
 	@classmethod
-	def from_file(cls, code, acts_bycode):
+	def from_file(cls, code, books_bycode):
 		instrument = super().from_file(code)
-		if instrument.metadata['made_under'] in acts_bycode:
-			instrument.made_under = acts_bycode[instrument.metadata['made_under']]
+		if instrument.metadata['made_under'] in books_bycode:
+			instrument.made_under = books_bycode[instrument.metadata['made_under']]
 		return instrument
 
 def generate(core):
@@ -145,8 +145,8 @@ def generate(core):
 			books.append(book)
 			
 			# Convert to text
-			if not act.content:
-				act.autoconvert()
+			if not book.content:
+				book.autoconvert()
 	
 	books_bycode = {book.code: book for book in books}
 	
@@ -232,7 +232,7 @@ def generate(core):
 	# Instrument
 	
 	for instrument in instruments:
-		core.render('legislation/instrument/{}/'.format(instrument.code), 'frlsim/instrument_view.html', instrument=instrument, acts_bycode=acts_bycode)
+		core.render('legislation/instrument/{}/'.format(instrument.code), 'frlsim/instrument_view.html', instrument=instrument, books_bycode=books_bycode)
 		for format in instrument.formats:
 			core.copy('legislation/instrument/{0}/download/{0}.{1}'.format(instrument.code, format), 'data/instruments/{}.{}'.format(instrument.code, format))
 		for format, out_file in instrument.autoconverted.items():
