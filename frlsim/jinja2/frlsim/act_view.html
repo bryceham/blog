@@ -2,6 +2,13 @@
 
 {% block title %}{{ book.metadata.title }}{% endblock %}
 
+{% block head %}
+<meta property="og:title" content="The Lamont Library: {{ book.metadata.title }}"/>
+{% if book.metadata.image %}
+<meta property="og:image" content="{{ book.metadata.image }}"/>
+{% endif %}
+{% endblock %}
+
 {% block content %}
 	<h1>{{ book.metadata.title }}</h1>
 	
@@ -33,7 +40,7 @@
 	<div class="ui bottom attached tab segment" data-tab="download">
 		<ul class="ui list">
 			{% for format in book.formats %}
-				<li><a href="/library/book/{{ book.code }}/download/{{ book.code }}.{{ format }}">
+				<li><a href="/book/{{ book.code }}/download/{{ book.code }}.{{ format }}">
 					{{ format.upper() }}
 					{% if format == 'md' and book.content.strip()|length == 0 %}
 						(metadata only)
@@ -41,7 +48,7 @@
 				</a></li>
 			{% endfor %}
 			{% for format in book.autoconverted.keys() %}
-				<li><a href="/library/book/{{ book.code }}/download/{{ book.code }}.auto.{{ format }}">
+				<li><a href="/book/{{ book.code }}/download/{{ book.code }}.auto.{{ format }}">
 					{{ format.upper() }}
 					(auto-converted)
 				</a></li>

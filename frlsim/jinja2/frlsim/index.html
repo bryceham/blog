@@ -2,14 +2,18 @@
 
 {% block title %}Home{% endblock %}
 
+{% block head %}
+<meta property="og:title" content="The Lamont Library"/>
+{% endblock %}
+
 {% block content %}
 			<h1>A library</h1>
 			<p>Welcome to Xanthe and Bryce's library. You can sort books by:</p>
 			<ul>
-				<li><a class="item" href="/library/books/bytitle">Title</a></li>
-						<li><a class="item" href="/library/books/byauthor">Author</a></li>
-						<li><a class="item" href="/library/books/bygenre">Genre</a></li>
-						<li><a class="item" href="/library/books/bydate">Year</a></li>
-						<li><a class="item" href="/library/books/bylocation">Location</a></li>
+				<li><a class="item" href="/books/bytitle">Title</a></li>
+						<li><a class="item" href="/books/byauthor">Author</a></li>
+						<li><a class="item" href="/books/bygenre">Genre</a></li>
+						<li><a class="item" href="/books/bydate">Year</a></li>
+						<li><a class="item" href="/books/bylocation">Location</a></li>
 			</ul>
 {% endblock %}

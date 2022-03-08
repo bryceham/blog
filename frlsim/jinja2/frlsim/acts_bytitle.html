@@ -2,6 +2,10 @@
 
 {% block title %}Books by title{% endblock %}
 
+{% block head %}
+<meta property="og:title" content="The Lamont Library: Books by title"/>
+{% endblock %}
+
 {% block content %}
 	<h1>Books by title</h1>
 	
@@ -9,7 +13,7 @@
 		<h2>{{ letter }}</h2>
 		<div class="ui three stackable cards">
 			{% for book in letter_books %}
-				<a class="ui card" href="/library/book/{{ book.code }}">
+				<a class="ui card" href="/book/{{ book.code }}">
 					{% if book.metadata.image %}
 						<div class="ui image">
 							<img src="{{ book.metadata.image }}">
