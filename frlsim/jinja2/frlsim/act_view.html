@@ -6,7 +6,7 @@
 	<h1>{{ book.metadata.title }}</h1>
 	
 	<p>
-		{{ book.metadata.title }} was authored by {{ book.metadata.author }} and published in {{ book.year }}. It's current location is {{ book.metadata.location }}
+		<strong>{{ book.metadata.title }}</strong> was authored by <strong>{{ book.metadata.author }}</strong> and published in <strong>{{ book.year }}</strong>. It's current location is <strong>{{ book.metadata.location }}</strong>.
 
 		{% if book.metadata.introducer %} Leave this for future prequel/sequel feature. Introduced by <a href="https://www.reddit.com/u/{{ book.metadata.introducer }}">/u/{{ book.metadata.introducer }}</a>.{% endif %}
 		{% if book.repealed_by %}Repealed by <a href="/legislation/book/{{ book.repealed_by[0].code }}">{{ book.repealed_by[0].metadata.title }}</a>.{% endif %}
@@ -32,7 +32,7 @@
 	<div class="ui bottom attached {% if not book.can_render %}active {% endif %}tab segment" data-tab="download">
 		<ul class="ui list">
 			{% for format in book.formats %}
-				<li><a href="/legislation/book/{{ book.code }}/download/{{ book.code }}.{{ format }}">
+				<li><a href="/library/book/{{ book.code }}/download/{{ book.code }}.{{ format }}">
 					{{ format.upper() }}
 					{% if format == 'md' and book.content.strip()|length == 0 %}
 						(metadata only)
@@ -40,7 +40,7 @@
 				</a></li>
 			{% endfor %}
 			{% for format in book.autoconverted.keys() %}
-				<li><a href="/legislation/book/{{ book.code }}/download/{{ book.code }}.auto.{{ format }}">
+				<li><a href="/library/book/{{ book.code }}/download/{{ book.code }}.auto.{{ format }}">
 					{{ format.upper() }}
 					(auto-converted)
 				</a></li>
