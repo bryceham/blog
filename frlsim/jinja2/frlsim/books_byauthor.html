@@ -18,6 +18,7 @@
 							{% if book.year %}<br><strong>Year:</strong> {{ book.year }}{% endif %}
 						</div>
 					</div>
+					{% if book.metadata.xanthe_rating or book.metadata.bryce_rating %}
 					<div class="extra content">
 					{% if book.metadata.xanthe_rating %}
 						Xanthe:
@@ -29,6 +30,7 @@
 						<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.bryce_rating }}"></div>
 					{% endif %}
 					</div>
+					{% endif %}
 				</a>
 			{% endfor %}
 		</div>
