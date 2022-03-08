@@ -143,10 +143,11 @@ def generate(core):
 	# Indexes
 	
 	core.render('index.html', 'frlsim/index.html')
-	core.render('acts/bydate/', 'frlsim/acts_bydate.html', books=books)
-	core.render('acts/bytitle/', 'frlsim/acts_bytitle.html', books=books)
-	core.render('acts/bygenre/', 'frlsim/books_bygenre.html', books=books)
-	core.render('acts/inforce/bytitle/', 'frlsim/acts_inforce_bytitle.html', books=[book for book in books if not book.repealed_by])
+	core.render('books/bydate/', 'frlsim/acts_bydate.html', books=books)
+	core.render('books/bytitle/', 'frlsim/acts_bytitle.html', books=books)
+	core.render('books/bygenre/', 'frlsim/books_bygenre.html', books=books)
+	core.render('books/bylocation/', 'frlsim/books_bylocation.html', books=books)
+	# core.render('acts/inforce/bytitle/', 'frlsim/acts_inforce_bytitle.html', books=[book for book in books if not book.repealed_by])
 	# core.render('acts/compilations/bytitle/', 'frlsim/acts_compilations_bytitle.html', compilations=compilations)
 	# core.render('instruments/bydate/', 'frlsim/instruments_bydate.html', instruments=instruments)
 	# core.render('instruments/bytitle/', 'frlsim/instruments_bytitle.html', instruments=instruments)
