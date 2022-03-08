@@ -32,6 +32,12 @@ class Document:
 		return "No genre"
 	
 	@property
+	def location(self):
+		if 'location' in self.metadata:
+			return self.metadata['location']
+		return "Unknown"
+	
+	@property
 	def formats(self):
 		return [filename.split('.')[1] for filename in sorted(os.listdir(os.path.join('data', self.FOLDER_NAME))) if filename.startswith(self.code)]
 	

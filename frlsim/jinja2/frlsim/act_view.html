@@ -6,15 +6,16 @@
 	<h1>{{ book.metadata.title }}</h1>
 	
 	<p>
-		book No. {{ book.number }} of {{ book.year }}.
-		{% if book.metadata.introducer %}Introduced by <a href="https://www.reddit.com/u/{{ book.metadata.introducer }}">/u/{{ book.metadata.introducer }}</a>.{% endif %}
-		Assented to {{ book.metadata.assent }}.
+		{{ book.metadata.title }} was authored by {{ book.metadata.author }} and published in {{ book.year }}. It's current location is {{ book.metadata.location }}
+
+		{% if book.metadata.introducer %} Leave this for future prequel/sequel feature. Introduced by <a href="https://www.reddit.com/u/{{ book.metadata.introducer }}">/u/{{ book.metadata.introducer }}</a>.{% endif %}
 		{% if book.repealed_by %}Repealed by <a href="/legislation/book/{{ book.repealed_by[0].code }}">{{ book.repealed_by[0].metadata.title }}</a>.{% endif %}
 	</p>
 	
 	<div class="ui top attached tabular menu">
-		{% if book.can_render %}<a class="active item" data-tab="text">Text{% if not book.content %} (auto-converted){% endif %}</a>{% endif %}
+		{% if book.can_render %}<a class="active item" data-tab="text">Description{% if not book.content %} (auto-converted){% endif %}</a>{% endif %}
 		<a class="{% if not book.can_render %}active {% endif %}item" data-tab="download">Download</a>
+		<a class="item" data-tab="metadata">Data</a>
 		{% if book.metadata.amends or book.metadata.repeals %}<a class="item" data-tab="amends">Amends</a>{% endif %}
 		{% if book.amended_by or book.repealed_by %}<a class="item" data-tab="amended_by">Amended by</a>{% endif %}
 		{% if book.compilations %}<a class="item" data-tab="compilations">Compilations</a>{% endif %}
@@ -43,6 +44,17 @@
 					{{ format.upper() }}
 					(auto-converted)
 				</a></li>
+			{% endfor %}
+		</ul>
+	</div>
+
+	<div class="ui bottom attached tab segment" data-tab="metadata">
+		<ul class="ui list">
+			{% for format in book.formats %}
+				{% if book.metadata.author %}<li><strong>Author:</strong> {{ book.metadata.author }}</li>{% endif %}
+				{% if book.metadata.genre %}<li><strong>Genre:</strong> {{ book.metadata.genre }}</li>{% endif %}
+				{% if book.year %}<li><strong>Year Published:</strong> {{ book.year }}</li>{% endif %}
+				{% if book.location %}<li><strong>Current Location:</strong> {{ book.location }}</li>{% endif %}
 			{% endfor %}
 		</ul>
 	</div>
