@@ -36,6 +36,12 @@ class Document:
 		if 'location' in self.metadata:
 			return self.metadata['location']
 		return "Unknown"
+
+	@property
+	def author(self):
+		if 'author' in self.metadata:
+			return self.metadata['author']
+		return "Unknown"
 	
 	@property
 	def formats(self):
@@ -143,6 +149,7 @@ def generate(core):
 	# Indexes
 	
 	core.render('index.html', 'frlsim/index.html')
+	core.render('books/byauthor/', 'frlsim/books_byauthor.html', books=books)
 	core.render('books/bydate/', 'frlsim/acts_bydate.html', books=books)
 	core.render('books/bytitle/', 'frlsim/acts_bytitle.html', books=books)
 	core.render('books/bygenre/', 'frlsim/books_bygenre.html', books=books)
