@@ -14,6 +14,7 @@
 	
 	<div class="ui top attached tabular menu">
 		{% if book.can_render %}<a class="active item" data-tab="text">Description{% if not book.content %} (auto-converted){% endif %}</a>{% endif %}
+		{% if book.metadata.bryce_review or book.metadata.xanthe_review %}<a class="item" data-tab="reviews">Reviews</a>{% endif %}
 		<a class="{% if not book.can_render %}active {% endif %}item" data-tab="metadata">Data</a>
 		<a class="item" data-tab="download">Download</a>
 		{% if book.metadata.amends or book.metadata.repeals %}<a class="item" data-tab="amends">Amends</a>{% endif %}
@@ -57,6 +58,19 @@
 				{% if book.location %}<li><strong>Current Location:</strong> {{ book.location }}</li>{% endif %}
 			{% endfor %}
 		</ul>
+	</div>
+
+	<div class="ui bottom attached {% if not book.can_render %}active {% endif %}tab segment" data-tab="reviews">
+		{% if book.metadata.xanthe_review %}
+			<h2>Xanthe's Review</h2>
+			{% if book.metadata.xanthe_rating %}<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.xanthe_rating }}"></div>{% endif %}
+			{{ book.metadata.xanthe_review }}<br>
+		{% endif %}
+		{% if book.metadata.bryce_review %}
+			<h2>Bryce's Review</h2>
+			{% if book.metadata.bryce_rating %}<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.bryce_rating }}"></div>{% endif %}
+			{{ book.metadata.bryce_review }}
+		{% endif %}
 	</div>
 	
 	{% if book.metadata.amends or book.metadata.repeals %}
@@ -138,5 +152,7 @@
 {% block script %}
 	<script>
 		$('.tabular.menu .item').tab();
+
+		$('.ui.rating').rating();
 	</script>
 {% endblock %}
