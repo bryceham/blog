@@ -14,8 +14,8 @@
 	
 	<div class="ui top attached tabular menu">
 		{% if book.can_render %}<a class="active item" data-tab="text">Description{% if not book.content %} (auto-converted){% endif %}</a>{% endif %}
-		<a class="{% if not book.can_render %}active {% endif %}item" data-tab="download">Download</a>
-		<a class="item" data-tab="metadata">Data</a>
+		<a class="{% if not book.can_render %}active {% endif %}item" data-tab="metadata">Data</a>
+		<a class="item" data-tab="download">Download</a>
 		{% if book.metadata.amends or book.metadata.repeals %}<a class="item" data-tab="amends">Amends</a>{% endif %}
 		{% if book.amended_by or book.repealed_by %}<a class="item" data-tab="amended_by">Amended by</a>{% endif %}
 		{% if book.compilations %}<a class="item" data-tab="compilations">Compilations</a>{% endif %}
@@ -29,7 +29,7 @@
 		</div>
 	{% endif %}
 	
-	<div class="ui bottom attached {% if not book.can_render %}active {% endif %}tab segment" data-tab="download">
+	<div class="ui bottom attached tab segment" data-tab="download">
 		<ul class="ui list">
 			{% for format in book.formats %}
 				<li><a href="/library/book/{{ book.code }}/download/{{ book.code }}.{{ format }}">
@@ -48,7 +48,7 @@
 		</ul>
 	</div>
 
-	<div class="ui bottom attached tab segment" data-tab="metadata">
+	<div class="ui bottom attached {% if not book.can_render %}active {% endif %}tab segment" data-tab="metadata">
 		<ul class="ui list">
 			{% for format in book.formats %}
 				{% if book.metadata.author %}<li><strong>Author:</strong> {{ book.metadata.author }}</li>{% endif %}
