@@ -64,12 +64,12 @@
 		{% if book.metadata.xanthe_review %}
 			<h2>Xanthe's Review</h2>
 			{% if book.metadata.xanthe_rating %}<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.xanthe_rating }}"></div>{% endif %}
-			{{ book.metadata.xanthe_review }}<br>
+			<p>{{ book.metadata.xanthe_review }}</p><br>
 		{% endif %}
 		{% if book.metadata.bryce_review %}
 			<h2>Bryce's Review</h2>
 			{% if book.metadata.bryce_rating %}<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.bryce_rating }}"></div>{% endif %}
-			{{ book.metadata.bryce_review }}
+			<p>{{ book.metadata.bryce_review }}</p>
 		{% endif %}
 	</div>
 	
