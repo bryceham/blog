@@ -14,7 +14,7 @@
 	
 	<div class="ui top attached tabular menu">
 		{% if book.can_render %}<a class="active item" data-tab="text">Description{% if not book.content %} (auto-converted){% endif %}</a>{% endif %}
-		{% if book.metadata.bryce_review or book.metadata.xanthe_review %}<a class="item" data-tab="reviews">Reviews</a>{% endif %}
+		{% if book.metadata.bryce_review or book.metadata.xanthe_review or book.metadata.bryce_rating or book.metadata.xanthe_rating %}<a class="item" data-tab="reviews">Reviews</a>{% endif %}
 		<a class="{% if not book.can_render %}active {% endif %}item" data-tab="metadata">Data</a>
 		<a class="item" data-tab="download">Download</a>
 		{% if book.metadata.amends or book.metadata.repeals %}<a class="item" data-tab="amends">Amends</a>{% endif %}
@@ -61,15 +61,15 @@
 	</div>
 
 	<div class="ui bottom attached {% if not book.can_render %}active {% endif %}tab segment" data-tab="reviews">
-		{% if book.metadata.xanthe_review %}
+		{% if book.metadata.xanthe_review or book.metadata.xanthe_rating %}
 			<h2>Xanthe's Review</h2>
 			{% if book.metadata.xanthe_rating %}<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.xanthe_rating }}"></div>{% endif %}
-			<p>{{ book.metadata.xanthe_review }}</p><br>
+			{% if book.metadata.xanthe_review %}<p>{{ book.metadata.xanthe_review }}</p>{% endif %}
 		{% endif %}
-		{% if book.metadata.bryce_review %}
+		{% if book.metadata.bryce_review or book.metadata.bryce_rating %}
 			<h2>Bryce's Review</h2>
 			{% if book.metadata.bryce_rating %}<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.bryce_rating }}"></div>{% endif %}
-			<p>{{ book.metadata.bryce_review }}</p>
+			{% if book.metadata.bryce_review %}<p>{{ book.metadata.bryce_review }}</p>{% endif %}
 		{% endif %}
 	</div>
 	
