@@ -22,9 +22,9 @@
 					{% if book.metadata.xanthe_rating %}
 						Xanthe:
 						<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.xanthe_rating }}"></div>
+						{% if book.metadata.bryce_rating %}<br>{% endif %}
 					{% endif %}
 					{% if book.metadata.bryce_rating %}
-					<br>
 						Bryce:
 						<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.bryce_rating }}"></div>
 					{% endif %}
@@ -33,4 +33,10 @@
 			{% endfor %}
 		</div>
 	{% endfor %}
+
+	<script>
+		$('.ui.rating')
+  			.rating()
+		;
+	</script>
 {% endblock %}
