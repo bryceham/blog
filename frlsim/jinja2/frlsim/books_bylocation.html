@@ -10,6 +10,11 @@
 		<div class="ui three stackable cards">
 			{% for book in location_books %}
 				<a class="ui card" href="/library/book/{{ book.code }}">
+					{% if book.metadata.image %}
+						<div class="ui image">
+							<img src="{{ book.metadata.image }}">
+						</div>
+				  	{% endif %}
 					<div class="content">
 						<div class="header">{{ book.metadata.title }}</div>
 						{% if book.metadata.author %}<div class="meta">{{ book.metadata.author }}</div>{% endif %}
