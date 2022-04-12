@@ -3,7 +3,7 @@
 {% block title %}{{ book.metadata.title }}{% endblock %}
 
 {% block head %}
-<meta property="og:title" content="The Lamont Library: {{ book.metadata.title }}"/>
+<meta property="og:title" content="Bryce Ham: {{ book.metadata.title }}"/>
 {% if book.metadata.image %}
 <meta property="og:image" content="{{ book.metadata.image }}"/>
 {% endif %}
@@ -13,7 +13,7 @@
 	<h1>{{ book.metadata.title }}</h1>
 	
 	<p>
-		<strong>{{ book.metadata.title }}</strong> was authored by <strong>{{ book.metadata.author }}</strong> and published in <strong>{{ book.year }}</strong>. It's current location is <strong>{{ book.metadata.location }}</strong>.
+		Post No.{{ book.number }} '<strong>{{ book.metadata.title }}</strong>' was published on <strong>{{ book.year }}</strong>.
 
 		{% if book.metadata.introducer %} Leave this for future prequel/sequel feature. Introduced by <a href="https://www.reddit.com/u/{{ book.metadata.introducer }}">/u/{{ book.metadata.introducer }}</a>.{% endif %}
 		{% if book.repealed_by %}Repealed by <a href="/legislation/book/{{ book.repealed_by[0].code }}">{{ book.repealed_by[0].metadata.title }}</a>.{% endif %}
