@@ -9,9 +9,8 @@
 {% block content %}
 	<h1>Blog posts</h1>
 
-	
 	<div class="ui two stackable cards">
-		{% for book in books|sort(reverse=true, attribute="year") %}
+		{% for book in books|sort(reverse=true, attribute="number") %}
 			<a class="ui card" href="/blog/{{ book.code }}">
 				{% if book.metadata.image %}
 					<div class="ui image">
@@ -28,7 +27,7 @@
 				</div>
 				{% if book.metadata.date %}
 					<div class="extra content">
-						{{{dateFormat "DD-MM-YYYY" book.metadata.date}}}
+						{{ book.metadata.date.strftime('%d-%m-%Y') }}
 					</div>
 				{% endif %}
 		</a>
