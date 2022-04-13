@@ -10,8 +10,8 @@
 	<h1>Blog posts</h1>
 
 	
-	<div class="ui three stackable cards">
-		{% for book in books|sort(attribute="year") %}
+	<div class="ui two stackable cards">
+		{% for book in books|sort(reverse=true, attribute="year") %}
 			<a class="ui card" href="/blog/{{ book.code }}">
 				{% if book.metadata.image %}
 					<div class="ui image">
@@ -19,8 +19,8 @@
 					</div>
 				{% endif %}
 				<div class="content">
-					<div class="header">{{ book.metadata.title }}</div>
 					{% if book.metadata.category %}<div class="meta">{{ book.metadata.category }}</div>{% endif %}
+					<div class="header">{{ book.metadata.title }}</div>
 						{% if book.metadata.description %}
 					<div class="description"> {{ book.metadata.description }}
 					</div>
