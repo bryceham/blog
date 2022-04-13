@@ -10,29 +10,29 @@
 	<h1>Blog posts</h1>
 
 	<div class="ui two stackable cards">
-		{% for book in books|sort(attribute="number") %}
-			<a class="ui card" href="/blog/{{ book.code }}">
-				{% if book.metadata.image %}
-					<div class="ui image">
-						<img src="{{ book.metadata.image }}">
-					</div>
-				{% endif %}
-				<div class="content">
-					{% if book.metadata.category %}<div class="meta">{{ book.metadata.category }}</div>{% endif %}
-					<div class="header">{{ book.metadata.title }}</div>
-						{% if book.metadata.description %}
-					<div class="description"> {{ book.metadata.description }}
-					</div>
-					{% endif %}
+	{% for book in books|sort(reverse=true, attribute="number") %}
+		<a class="ui card" href="/blog/{{ book.code }}">
+			{% if book.metadata.image %}
+				<div class="ui image">
+					<img src="{{ book.metadata.image }}">
 				</div>
-				{% if book.metadata.date %}
-					<div class="extra content">
-						{{ book.metadata.date.strftime("%d %B, %Y") }}
-					</div>
+			{% endif %}
+			<div class="content">
+				{% if book.metadata.category %}<div class="meta">{{ book.metadata.category }}</div>{% endif %}
+				<div class="header">{{ book.metadata.title }}</div>
+					{% if book.metadata.description %}
+				<div class="description"> {{ book.metadata.description }}
+				</div>
 				{% endif %}
+			</div>
+			{% if book.metadata.date %}
+				<div class="extra content">
+					{{ book.metadata.date.strftime("%d %B, %Y") }}
+				</div>
+			{% endif %}
 		</a>
 	{% endfor %}
-		</div>
+	</div>
 
 	<script>
 		$('.ui.rating')
