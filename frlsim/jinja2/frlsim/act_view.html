@@ -23,6 +23,7 @@
 	<div class="ui top attached tabular menu">
 		{% if book.can_render %}<a class="active item" data-tab="text">Article</a>{% endif %}
 		<a class="{% if not book.can_render %}active {% endif %}item" data-tab="metadata">About</a>
+		{% if book.metadata.related %}<a class="item" data-tab="related">Related content</a>{% endif %}
 	</div>
 	
 	{% if book.can_render %}
@@ -37,8 +38,21 @@
 			{% if book.metadata.genre %}<li><strong>Genre:</strong> {{ book.metadata.genre }}</li>{% endif %}
 			{% if book.year %}<li><strong>Year Published:</strong> {{ book.year }}</li>{% endif %}
 			{% if book.location %}<li><strong>Current Location:</strong> {{ book.location }}</li>{% endif %}
+			
 		</ul>
 	</div>
+
+	{% if book.metadata.related %}
+		<div class="ui bottom attached tab segment" data-tab="related">
+			
+		<ul class="ui list">
+			{% for entry in book.metadata.related %}
+				<li><a href="/blog/{{ books_bycode[entry].number }}">{{ books_bycode[entry].title }}</a></li>
+			{% endfor %}
+</ul>
+		</div>
+	{% endif %}
+
 	
 	{% if book.metadata.urls %}
 		<div class="ui bottom attached tab segment" data-tab="urls">

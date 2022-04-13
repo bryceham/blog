@@ -51,12 +51,6 @@ class Document:
 	def can_render(self):
 		if self.content:
 			return True
-		if 'html' in self.autoconverted:
-			return True
-		if 'md' in self.autoconverted:
-			return True
-		if 'txt' in self.autoconverted:
-			return True
 		return False
 	
 	def render(self):
@@ -119,6 +113,7 @@ class Book(Document):
 		self.repealed_by = []
 		self.compilations = []
 		self.instruments = []
+		self.related_articles = []
 
 def generate(core):
 	# Read Books
@@ -136,14 +131,10 @@ def generate(core):
 	books_bycode = {book.code: book for book in books}
 	
 	for book in books:
-		if 'amends' in book.metadata:
-			for reference in book.metadata['amends']:
+		if 'related' in book.metadata:
+			for reference in book.metadata['related']:
 				if len(reference.split()) == 1:
-					books_bycode[reference].amended_by.append(book)
-		if 'repeals' in book.metadata:
-			for reference in book.metadata['repeals']:
-				if len(reference.split()) == 1:
-					books_bycode[reference].repealed_by.append(book)
+					book.related_articles.append(books_bycode[reference])
 	
 	
 	# Indexes
