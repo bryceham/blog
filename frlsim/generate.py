@@ -10,8 +10,6 @@ class Document:
 		self.code = code
 		self.metadata = metadata
 		self.content = content
-		
-		self.autoconverted = {}
 	
 	@property
 	def number(self):
@@ -26,17 +24,11 @@ class Document:
 		return 2022
 
 	@property
-	def genre(self):
-		if 'genre' in self.metadata:
-			return self.metadata['genre']
-		return "No genre"
+	def category(self):
+		if 'category' in self.metadata:
+			return self.metadata['category']
+		return "No category"
 	
-	@property
-	def location(self):
-		if 'location' in self.metadata:
-			return self.metadata['location']
-		return "Unknown"
-
 	@property
 	def author(self):
 		if 'author' in self.metadata:
@@ -56,48 +48,8 @@ class Document:
 	def render(self):
 		if self.content:
 			return Markup(markdown(self.content))
-		if 'html' in self.autoconverted:
-			with open(self.autoconverted['html'], 'r') as f:
-				return Markup(f.read())
-		if 'md' in self.autoconverted:
-			with open(self.autoconverted['md'], 'r') as f:
-				return Markup(markdown(f.read()))
-		if 'txt' in self.autoconverted:
-			with open(self.autoconverted['txt'], 'r') as f:
-				return Markup('<pre style="max-height: 80vh; overflow: scroll;">' + f.read() + '</pre>')
 		return None
-	
-	def autoconvert(self):
-		formats = self.formats
-		if 'docx' in formats:
-			args = ['pandoc', os.path.join('data', self.FOLDER_NAME, self.code + '.docx'), '-t', 'html5', '--self-contained']
-			out_format = 'html'
-		elif 'odt' in formats:
-			args = ['pandoc', os.path.join('data', self.FOLDER_NAME, self.code + '.odt'), '-t', 'html5', '--self-contained']
-			out_format = 'html'
-		elif 'pdf' in formats:
-			args = ['pdftotext', '-layout', os.path.join('data', self.FOLDER_NAME, self.code + '.pdf'), '-']
-			out_format = 'txt'
-		else:
-			return None
-		
-		m = hashlib.sha256()
-		m.update(' '.join(args).encode('utf-8'))
-		out_file = os.path.join('cache', self.code + '.' + m.hexdigest() + '.' + out_format)
-		os.makedirs(os.path.dirname(out_file), exist_ok=True)
-		
-		if os.path.exists(out_file):
-			print('Using cached {} for {}'.format(out_file, ' '.join(args)))
-		else:
-			print('Running {}'.format(' '.join(args)))
-			result = subprocess.run(args, capture_output=True, encoding='utf-8')
-			with open(out_file, 'w') as f:
-				print(result.stdout, file=f)
-		
-		self.autoconverted[out_format] = out_file
-		
-		return out_format
-	
+
 	@classmethod
 	def from_file(cls, code):
 		data = frontmatter.load(os.path.join('data', cls.FOLDER_NAME, code + '.md'))
@@ -108,67 +60,22 @@ class Book(Document):
 	
 	def __init__(self, code=None, metadata=None, content=None):
 		super().__init__(code, metadata, content)
-		
-		self.amended_by = []
-		self.repealed_by = []
-		self.compilations = []
-		self.instruments = []
-		self.related_articles = []
 
 def generate(core):
-	# Read Books
-	
+	# Read blog posts
 	books = []
 	for filename in sorted(os.listdir(os.path.join('data', 'books'))):
 		if filename.endswith('.md'):
 			book = Book.from_file(filename[:-3])
 			books.append(book)
-			
-			# Convert to text
-			if not book.content:
-				book.autoconvert()
 	
 	books_bycode = {book.code: book for book in books}
-	
-	for book in books:
-		if 'related' in book.metadata:
-			for reference in book.metadata['related']:
-				if len(reference.split()) == 1:
-					book.related_articles.append(books_bycode[reference])
-	
 	
 	# Indexes
 	
 	core.render('index.html', 'frlsim/index.html')
-	# core.render('books/byauthor/', 'frlsim/books_byauthor.html', books=books)
 	core.render('blog/', 'frlsim/acts_bydate.html', books=books)
-	# core.render('books/bytitle/', 'frlsim/acts_bytitle.html', books=books)
-	# core.render('books/bygenre/', 'frlsim/books_bygenre.html', books=books)
-	# core.render('books/bylocation/', 'frlsim/books_bylocation.html', books=books)
-	# core.render('acts/inforce/bytitle/', 'frlsim/acts_inforce_bytitle.html', books=[book for book in books if not book.repealed_by])
-	# core.render('acts/compilations/bytitle/', 'frlsim/acts_compilations_bytitle.html', compilations=compilations)
-	# core.render('instruments/bydate/', 'frlsim/instruments_bydate.html', instruments=instruments)
-	# core.render('instruments/bytitle/', 'frlsim/instruments_bytitle.html', instruments=instruments)
 	
-	# Books
-	
+	# Blog posts
 	for book in books:
 		core.render('blog/{}/'.format(book.number), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
-	
-	# Compilation
-	
-	# for compilation in compilations:
-	# 	core.render('legislation/compilation/{}/'.format(compilation.code), 'frlsim/compilation_view.html', compilation=compilation)
-	# 	for format in compilation.formats:
-	# 		core.copy('legislation/compilation/{0}/download/{0}.{1}'.format(compilation.code, format), 'data/compilations/{}.{}'.format(compilation.code, format))
-	# 	for format, out_file in compilation.autoconverted.items():
-	# 		core.copy('legislation/compilation/{0}/download/{0}.auto.{1}'.format(compilation.code, format), out_file)
-	
-	# Instrument
-	
-	# for instrument in instruments:
-	# 	core.render('legislation/instrument/{}/'.format(instrument.code), 'frlsim/instrument_view.html', instrument=instrument, books_bycode=books_bycode)
-	# 	for format in instrument.formats:
-	# 		core.copy('legislation/instrument/{0}/download/{0}.{1}'.format(instrument.code, format), 'data/instruments/{}.{}'.format(instrument.code, format))
-	# 	for format, out_file in instrument.autoconverted.items():
-	# 		core.copy('legislation/instrument/{0}/download/{0}.auto.{1}'.format(instrument.code, format), out_file)

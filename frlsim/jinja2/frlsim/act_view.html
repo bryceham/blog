@@ -40,7 +40,7 @@
 	{% if book.metadata.related %}
 		<div class="ui bottom attached tab segment" data-tab="related">
 		<ul class="ui list">
-			{% for entry in book.related %}
+			{% for entry in book.metadata.related %}
 				<li><a href="/blog/{{ books_bycode[entry].number }}">{{ books_bycode[entry].metadata.title }}</a></li>
 			{% endfor %}
 		</ul>
