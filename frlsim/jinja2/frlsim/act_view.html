@@ -21,11 +21,11 @@
 		{% if book.metadata.related %}<a class="item" data-tab="related">Related content</a>{% endif %}
 	</div>
 	
-	<div class="ui active tab segment" data-tab="text">
+	<div class="ui active tab" data-tab="text">
 		{{ book.render() }}
 	</div>
 
-	<div class="ui tab segment" data-tab="metadata">
+	<div class="ui tab" data-tab="metadata">
 		<ul class="ui list">
 			{% if book.metadata.author %}<li><strong>Author:</strong> {{ book.metadata.author }}</li>{% endif %}
 			{% if book.metadata.genre %}<li><strong>Genre:</strong> {{ book.metadata.genre }}</li>{% endif %}
@@ -36,7 +36,7 @@
 	</div>
 
 	{% if book.metadata.related %}
-		<div class="ui tab segment" data-tab="related">
+		<div class="ui tab" data-tab="related">
 		{% for entry in book.metadata.related %}
 			<a class="ui card" href="/blog/{{ books_bycode[entry].number }}">
 			{% if books_bycode[entry].metadata.image %}
@@ -64,7 +64,7 @@
 
 	
 	{% if book.metadata.urls %}
-		<div class="ui tab segment" data-tab="urls">
+		<div class="ui tab" data-tab="urls">
 			<ul class="ui list">
 				{% for url in book.metadata.urls %}
 					<li><a href="{{ url }}">{{ url }}</a></li>
