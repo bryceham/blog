@@ -8,12 +8,11 @@
 
 {% block content %}
 	<h1>Books by year published</h1>
+
 	
-	{% for year, year_books in books|groupby('year') %}
-		<h2>{{ year }}</h2>
 		<div class="ui three stackable cards">
-			{% for book in year_books %}
-				<a class="ui card" href="/book/{{ book.code }}">
+	{% for book in books|sort(attribute="year") %}
+				<a class="ui card" href="/blog/{{ book.code }}">
 					{% if book.metadata.image %}
 						<div class="ui image">
 							<img src="{{ book.metadata.image }}">
@@ -41,9 +40,8 @@
 					</div>
 					{% endif %}
 				</a>
-			{% endfor %}
-		</div>
 	{% endfor %}
+		</div>
 
 	<script>
 		$('.ui.rating')
