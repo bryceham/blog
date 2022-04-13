@@ -13,12 +13,7 @@
 <div class="ui main text container">
 	<h1>{{ book.metadata.title }}</h1>
 	
-	<p>
-		Post No.{{ book.number }} '<strong>{{ book.metadata.title }}</strong>' was published on <strong>{{ book.metadata.date.strftime("%d %B, %Y") }}</strong>.
-
-		{% if book.metadata.introducer %} Leave this for future prequel/sequel feature. Introduced by <a href="https://www.reddit.com/u/{{ book.metadata.introducer }}">/u/{{ book.metadata.introducer }}</a>.{% endif %}
-		{% if book.repealed_by %}Repealed by <a href="/legislation/book/{{ book.repealed_by[0].code }}">{{ book.repealed_by[0].metadata.title }}</a>.{% endif %}
-	</p>
+	<p>Post No.{{ book.number }} '<strong>{{ book.metadata.title }}</strong>' was published on <strong>{{ book.metadata.date.strftime("%d %B, %Y") }}</strong>.</p>
 	
 	<div class="ui top attached tabular menu">
 		{% if book.can_render %}<a class="active item" data-tab="text">Article</a>{% endif %}
@@ -44,12 +39,11 @@
 
 	{% if book.metadata.related %}
 		<div class="ui bottom attached tab segment" data-tab="related">
-			
 		<ul class="ui list">
-			{% for entry in book.metadata.related %}
-				<li><a href="/blog/{{ books_bycode[entry].number }}">{{ books_bycode[entry].title }}</a></li>
+			{% for entry in book.related %}
+				<li><a href="/blog/{{ books_bycode[entry].number }}">{{ books_bycode[entry].metadata.title }}</a></li>
 			{% endfor %}
-</ul>
+		</ul>
 		</div>
 	{% endif %}
 
