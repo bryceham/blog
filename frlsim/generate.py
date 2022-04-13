@@ -149,11 +149,11 @@ def generate(core):
 	# Indexes
 	
 	core.render('index.html', 'frlsim/index.html')
-	core.render('books/byauthor/', 'frlsim/books_byauthor.html', books=books)
-	core.render('books/bydate/', 'frlsim/acts_bydate.html', books=books)
-	core.render('books/bytitle/', 'frlsim/acts_bytitle.html', books=books)
-	core.render('books/bygenre/', 'frlsim/books_bygenre.html', books=books)
-	core.render('books/bylocation/', 'frlsim/books_bylocation.html', books=books)
+	# core.render('books/byauthor/', 'frlsim/books_byauthor.html', books=books)
+	core.render('blog/', 'frlsim/acts_bydate.html', books=books)
+	# core.render('books/bytitle/', 'frlsim/acts_bytitle.html', books=books)
+	# core.render('books/bygenre/', 'frlsim/books_bygenre.html', books=books)
+	# core.render('books/bylocation/', 'frlsim/books_bylocation.html', books=books)
 	# core.render('acts/inforce/bytitle/', 'frlsim/acts_inforce_bytitle.html', books=[book for book in books if not book.repealed_by])
 	# core.render('acts/compilations/bytitle/', 'frlsim/acts_compilations_bytitle.html', compilations=compilations)
 	# core.render('instruments/bydate/', 'frlsim/instruments_bydate.html', instruments=instruments)
@@ -162,11 +162,7 @@ def generate(core):
 	# Books
 	
 	for book in books:
-		core.render('blog/{}/'.format(book.code), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
-		for format in book.formats:
-			core.copy('book/{0}/download/{0}.{1}'.format(book.code, format), 'data/books/{}.{}'.format(book.code, format))
-		for format, out_file in book.autoconverted.items():
-			core.copy('book/{0}/download/{0}.auto.{1}'.format(book.code, format), out_file)
+		core.render('blog/{}/'.format(book.number), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
 	
 	# Compilation
 	
