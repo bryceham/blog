@@ -10,25 +10,19 @@
 {% endblock %}
 
 {% block content %}
+<div class="ui main text container">
 	<h1>{{ book.metadata.title }}</h1>
 	
 	<p>
-		Post No.{{ book.number }} '<strong>{{ book.metadata.title }}</strong>' was published on <strong>{{ book.year }}</strong>.
+		Post No.{{ book.number }} '<strong>{{ book.metadata.title }}</strong>' was published on <strong>{{ book.metadata.date.strftime("%d %B, %Y") }}</strong>.
 
 		{% if book.metadata.introducer %} Leave this for future prequel/sequel feature. Introduced by <a href="https://www.reddit.com/u/{{ book.metadata.introducer }}">/u/{{ book.metadata.introducer }}</a>.{% endif %}
 		{% if book.repealed_by %}Repealed by <a href="/legislation/book/{{ book.repealed_by[0].code }}">{{ book.repealed_by[0].metadata.title }}</a>.{% endif %}
 	</p>
 	
 	<div class="ui top attached tabular menu">
-		{% if book.can_render %}<a class="active item" data-tab="text">Description{% if not book.content %} (auto-converted){% endif %}</a>{% endif %}
-		{% if book.metadata.bryce_review or book.metadata.xanthe_review or book.metadata.bryce_rating or book.metadata.xanthe_rating %}<a class="item" data-tab="reviews">Reviews</a>{% endif %}
-		<a class="{% if not book.can_render %}active {% endif %}item" data-tab="metadata">Data</a>
-		<a class="item" data-tab="download">Download</a>
-		{% if book.metadata.amends or book.metadata.repeals %}<a class="item" data-tab="amends">Amends</a>{% endif %}
-		{% if book.amended_by or book.repealed_by %}<a class="item" data-tab="amended_by">Amended by</a>{% endif %}
-		{% if book.compilations %}<a class="item" data-tab="compilations">Compilations</a>{% endif %}
-		{% if book.instruments %}<a class="item" data-tab="instruments">Instruments</a>{% endif %}
-		{% if book.metadata.urls %}<a class="item" data-tab="urls">External links</a>{% endif %}
+		{% if book.can_render %}<a class="active item" data-tab="text">Article</a>{% endif %}
+		<a class="{% if not book.can_render %}active {% endif %}item" data-tab="metadata">About</a>
 	</div>
 	
 	{% if book.can_render %}
@@ -36,114 +30,15 @@
 			{{ book.render() }}
 		</div>
 	{% endif %}
-	
-	<div class="ui bottom attached tab segment" data-tab="download">
-		<ul class="ui list">
-			{% for format in book.formats %}
-				<li><a href="/book/{{ book.code }}/download/{{ book.code }}.{{ format }}">
-					{{ format.upper() }}
-					{% if format == 'md' and book.content.strip()|length == 0 %}
-						(metadata only)
-					{% endif %}
-				</a></li>
-			{% endfor %}
-			{% for format in book.autoconverted.keys() %}
-				<li><a href="/book/{{ book.code }}/download/{{ book.code }}.auto.{{ format }}">
-					{{ format.upper() }}
-					(auto-converted)
-				</a></li>
-			{% endfor %}
-		</ul>
-	</div>
 
 	<div class="ui bottom attached {% if not book.can_render %}active {% endif %}tab segment" data-tab="metadata">
 		<ul class="ui list">
-			{% for format in book.formats %}
-				{% if book.metadata.author %}<li><strong>Author:</strong> {{ book.metadata.author }}</li>{% endif %}
-				{% if book.metadata.genre %}<li><strong>Genre:</strong> {{ book.metadata.genre }}</li>{% endif %}
-				{% if book.year %}<li><strong>Year Published:</strong> {{ book.year }}</li>{% endif %}
-				{% if book.location %}<li><strong>Current Location:</strong> {{ book.location }}</li>{% endif %}
-			{% endfor %}
+			{% if book.metadata.author %}<li><strong>Author:</strong> {{ book.metadata.author }}</li>{% endif %}
+			{% if book.metadata.genre %}<li><strong>Genre:</strong> {{ book.metadata.genre }}</li>{% endif %}
+			{% if book.year %}<li><strong>Year Published:</strong> {{ book.year }}</li>{% endif %}
+			{% if book.location %}<li><strong>Current Location:</strong> {{ book.location }}</li>{% endif %}
 		</ul>
 	</div>
-
-	<div class="ui bottom attached {% if not book.can_render %}active {% endif %}tab segment" data-tab="reviews">
-		{% if book.metadata.xanthe_review or book.metadata.xanthe_rating %}
-			<h2>Xanthe's Review</h2>
-			{% if book.metadata.xanthe_rating %}<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.xanthe_rating }}"></div>{% endif %}
-			{% if book.metadata.xanthe_review %}<p>{{ book.metadata.xanthe_review }}</p>{% endif %}
-		{% endif %}
-		{% if book.metadata.bryce_review or book.metadata.bryce_rating %}
-			<h2>Bryce's Review</h2>
-			{% if book.metadata.bryce_rating %}<div class="ui star rating" interactive="false" data-max-rating="5" data-rating="{{ book.metadata.bryce_rating }}"></div>{% endif %}
-			{% if book.metadata.bryce_review %}<p>{{ book.metadata.bryce_review }}</p>{% endif %}
-		{% endif %}
-	</div>
-	
-	{% if book.metadata.amends or book.metadata.repeals %}
-		<div class="ui bottom attached tab segment" data-tab="amends">
-			{% macro amends_list(list) %}
-				<ul class="ui list">
-					{% for entry in list %}
-						{% if entry.split()|length == 1 %}
-							<li><a href="/legislation/book/{{ entry }}">{{ books_bycode[entry].metadata.title }}</a></li>
-						{% else %}
-							<li><a href="https://www.legislation.gov.au/Search/{{ entry }}">{{ entry }}</a></li>
-						{% endif %}
-					{% endfor %}
-				</ul>
-			{% endmacro %}
-			{% if book.metadata.amends %}
-				<h2>Amends</h2>
-				{{ amends_list(book.metadata.amends) }}
-			{% endif %}
-			{% if book.metadata.repeals %}
-				<h2>Repeals</h2>
-				{{ amends_list(book.metadata.repeals) }}
-			{% endif %}
-		</div>
-	{% endif %}
-	
-	{% if book.amended_by or book.repealed_by %}
-		<div class="ui bottom attached tab segment" data-tab="amended_by">
-			{% if book.amended_by %}
-				<h2>Amended by</h2>
-				<ul class="ui list">
-					{% for entry in book.amended_by %}
-						<li><a href="/legislation/book/{{ entry.code }}">{{ entry.metadata.title }}</a></li>
-					{% endfor %}
-				</ul>
-			{% endif %}
-			{% if book.repealed_by %}
-				<h2>Repealed by</h2>
-				<ul class="ui list">
-					{% for entry in book.repealed_by %}
-						<li><a href="/legislation/book/{{ entry.code }}">{{ entry.metadata.title }}</a></li>
-					{% endfor %}
-				</ul>
-			{% endif %}
-		</div>
-	{% endif %}
-	
-	{% if book.compilations %}
-		<div class="ui bottom attached tab segment" data-tab="compilations">
-			<ul class="ui list">
-				{% for compilation in book.compilations %}
-					<li><a href="/legislation/compilation/{{ compilation.code }}">Up to the {{ compilation.upto.metadata.title }}</a></li>
-				{% endfor %}
-			</ul>
-		</div>
-	{% endif %}
-	
-	{% if book.instruments %}
-		<div class="ui bottom attached tab segment" data-tab="instruments">
-			<ul class="ui list">
-				{% for instrument in book.instruments %}
-					<li><a href="/legislation/instrument/{{ instrument.code }}">{{ instrument.metadata.title }}</a></li>
-				{% endfor %}
-			</ul>
-		</div>
-	{% endif %}
 	
 	{% if book.metadata.urls %}
 		<div class="ui bottom attached tab segment" data-tab="urls">
@@ -154,6 +49,7 @@
 			</ul>
 		</div>
 	{% endif %}
+	</div>
 {% endblock %}
 
 {% block script %}
