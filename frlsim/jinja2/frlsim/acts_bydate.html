@@ -26,9 +26,9 @@
 					</div>
 					{% endif %}
 				</div>
-				{% if book.year %}
+				{% if book.metadata.date %}
 					<div class="extra content">
-						{{ book.year }}
+						{{{dateFormat "DD-MM-YYYY" book.metadata.date}}}
 					</div>
 				{% endif %}
 		</a>
