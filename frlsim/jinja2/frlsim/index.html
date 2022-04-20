@@ -12,7 +12,7 @@
 	<h2>Latest blog posts</h2>
 	<div class="ui three cards">
 	{% for book in books|sort(reverse=true, attribute="number") %}
-	{% if @key < 4 %}
+	{% if book.key < 4 %}
 		<a class="ui card" href="/blog/{{ book.number }}">
 			{% if book.metadata.image %}
 				<div class="ui image">
