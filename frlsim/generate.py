@@ -73,7 +73,7 @@ def generate(core):
 	
 	# Indexes
 	
-	core.render('index.html', 'frlsim/index.html')
+	core.render('index.html', 'frlsim/index.html', books=books)
 	core.render('blog/', 'frlsim/acts_bydate.html', books=books)
 	
 	# Blog posts
