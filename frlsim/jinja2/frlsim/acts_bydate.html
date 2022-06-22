@@ -45,7 +45,7 @@
 		{% for category, category_books in books|groupby('category') %}
 		<h2>{{ category }}</h2>
 		<div class="ui three stackable cards">
-			{% for book in books|sort(reverse=true, attribute="number") %}
+			{% for book in category_books|sort(reverse=true, attribute="number") %}
 			<a class="ui card" href="/blog/{{ book.number }}">
 				{% if book.metadata.image %}
 					<div class="ui image">
