@@ -9,28 +9,65 @@
 {% block content %}
 	<h1>Blog posts</h1>
 
-	<div class="ui three stackable cards">
-	{% for book in books|sort(reverse=true, attribute="number") %}
-		<a class="ui card" href="/blog/{{ book.number }}">
-			{% if book.metadata.image %}
-				<div class="ui image">
-					<img src="{{ book.metadata.image }}">
-				</div>
-			{% endif %}
-			<div class="content">
-				{% if book.metadata.category %}<div class="meta">{{ book.metadata.category }}</div>{% endif %}
-				<div class="header">{{ book.metadata.title }}</div>
-					{% if book.metadata.description %}
-				<div class="description"> {{ book.metadata.description }}
-				</div>
+	<div class="ui pointing secondary tabular menu">
+		<a class="active item" data-tab="date">By date</a>
+		<a class="item" data-tab="category">By category</a>
+	</div>
+
+	<div class="ui active tab" data-tab="date">
+		<div class="ui three stackable cards">
+		{% for book in books|sort(reverse=true, attribute="number") %}
+			<a class="ui card" href="/blog/{{ book.number }}">
+				{% if book.metadata.image %}
+					<div class="ui image">
+						<img src="{{ book.metadata.image }}">
+					</div>
 				{% endif %}
-			</div>
-			{% if book.metadata.date %}
-				<div class="extra content">
-					{{ book.metadata.date.strftime("%d %B, %Y") }}
+				<div class="content">
+					{% if book.metadata.category %}<div class="meta">{{ book.metadata.category }}</div>{% endif %}
+					<div class="header">{{ book.metadata.title }}</div>
+						{% if book.metadata.description %}
+					<div class="description"> {{ book.metadata.description }}
+					</div>
+					{% endif %}
 				</div>
-			{% endif %}
-		</a>
+				{% if book.metadata.date %}
+					<div class="extra content">
+						{{ book.metadata.date.strftime("%d %B, %Y") }}
+					</div>
+				{% endif %}
+			</a>
+		{% endfor %}
+		</div>
+	</div>
+
+	<div class="ui tab" data-tab="category">
+		{% for category, category_books in books|groupby('category') %}
+		<h2>{{ category }}</h2>
+		<div class="ui three stackable cards">
+			{% for book in books|sort(reverse=true, attribute="number") %}
+			<a class="ui card" href="/blog/{{ book.number }}">
+				{% if book.metadata.image %}
+					<div class="ui image">
+						<img src="{{ book.metadata.image }}">
+					</div>
+				{% endif %}
+				<div class="content">
+					{% if book.metadata.category %}<div class="meta">{{ book.metadata.category }}</div>{% endif %}
+					<div class="header">{{ book.metadata.title }}</div>
+						{% if book.metadata.description %}
+					<div class="description"> {{ book.metadata.description }}
+					</div>
+					{% endif %}
+				</div>
+				{% if book.metadata.date %}
+					<div class="extra content">
+						{{ book.metadata.date.strftime("%d %B, %Y") }}
+					</div>
+				{% endif %}
+			</a>
+		{% endfor %}
+		</div>
 	{% endfor %}
 	</div>
 {% endblock %}
