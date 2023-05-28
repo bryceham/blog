@@ -83,3 +83,4 @@ def generate(core):
 	# Other pages
 
 	core.render('about/', 'frlsim/about.html')
+	core.render('404.html', 'frlsim/404.html')
