@@ -79,3 +79,7 @@ def generate(core):
 	# Blog posts
 	for book in books:
 		core.render('blog/{}/'.format(book.number), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
+
+	# Other pages
+
+	core.render('about/', 'frlsim/about.html')
