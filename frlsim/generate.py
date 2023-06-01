@@ -36,6 +36,12 @@ class Document:
 		return "Unknown"
 	
 	@property
+	def url(self):
+		if 'url' in self.metadata:
+			return self.metadata['url']
+		return "Unknown"
+	
+	@property
 	def formats(self):
 		return [filename.split('.')[1] for filename in sorted(os.listdir(os.path.join('data', self.FOLDER_NAME))) if filename.startswith(self.code)]
 	
