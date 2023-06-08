@@ -29,7 +29,7 @@
 			
 	<div class="ui two stackable cards">
 		{% for entry in book.metadata.related %}
-			<a class="ui card" href="/blog/{{ books_bycode[entry].number }}">
+			<a class="ui card" href="/{{ books_bycode[entry].url }}">
 			{% if books_bycode[entry].metadata.image %}
 				<div class="ui image">
 					<img src="{{ books_bycode[entry].metadata.image }}">
