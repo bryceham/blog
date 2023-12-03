@@ -4,6 +4,7 @@
 
 {% block head %}
 <meta property="og:title" content="Bryce Ham: {{ book.metadata.title }}"/>
+<meta property="og:description" content="{{ book.metadata.description }}"/>
 {% if book.metadata.image %}
 <meta property="og:image" content="{{ book.metadata.image }}"/>
 {% endif %}
