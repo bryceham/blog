@@ -8,6 +8,8 @@
 {% if book.metadata.image %}
 <meta property="og:image" content="{{ book.metadata.image }}"/>
 {% endif %}
+
+<meta name="description" content="{{ book.metadata.description }}"/>
 {% endblock %}
 
 {% block content %}
