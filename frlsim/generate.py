@@ -84,9 +84,8 @@ def generate(core):
 	
 	# Blog posts
 	for book in books:
-		core.render('blog/{}/'.format(book.number), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
-		if book.url:
-			core.render('{}/'.format(book.url), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
+		core.render('{}/'.format(book.url), 'frlsim/act_view.html', book=book, books_bycode=books_bycode)
+		core.redirect('blog/{}/'.format(book.number), '{}/'.format(book.url))
 
 	# Other pages
 
