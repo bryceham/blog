@@ -1,0 +1,19 @@
+import { defineCollection, z } from 'astro:content';
+
+const blog = defineCollection({
+    type: 'content',
+    schema: ({ image }) => z.object({
+        title: z.string(),
+        description: z.string(),
+        date: z.date().or(z.string().transform((str) => new Date(str))),
+        author: z.string().default('Bryce Ham'),
+        image: image().or(z.string()).optional(),
+        category: z.string().optional(),
+        related: z.array(z.string()).optional(),
+        url: z.string().optional(),
+        number: z.number().optional(),
+        year: z.number().optional(),
+    }),
+});
+
+export const collections = { blog };

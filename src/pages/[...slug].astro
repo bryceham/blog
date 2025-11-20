@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	return posts.map((post) => ({
+		params: { slug: post.data.url || post.slug },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+	<article class="prose prose-lg dark:prose-invert mx-auto">
+		<div class="text-center space-y-4 mb-12">
+			<h1 class="text-4xl font-bold tracking-tight sm:text-5xl mb-4">{post.data.title}</h1>
+			<div class="text-gray-500 dark:text-gray-400">
+				<time datetime={post.data.date.toISOString()}>
+					{post.data.date.toLocaleDateString('en-AU', {
+						year: 'numeric',
+						month: 'long',
+						day: 'numeric',
+					})}
+				</time>
+				{post.data.author && <span> • {post.data.author}</span>}
+			</div>
+		</div>
+
+		{post.data.image && (
+			<div class="aspect-video overflow-hidden rounded-xl mb-12">
+				<Image
+					src={post.data.image}
+					alt={post.data.title}
+					width={1200}
+					height={675}
+					loading="eager"
+					class="h-full w-full object-cover"
+				/>
+			</div>
+		)}
+
+		<div class="mt-8">
+			<Content />
+		</div>
+	</article>
+</Layout>

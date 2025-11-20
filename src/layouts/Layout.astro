@@ -1,0 +1,42 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Bryce Ham's Blog" } = Astro.props;
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 font-sans antialiased">
+		<header class="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 sticky top-0 z-10">
+			<nav class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+				<a href="/" class="text-xl font-bold tracking-tight hover:text-blue-600 transition-colors">
+					Bryce Ham
+				</a>
+				<div class="flex gap-6">
+					<a href="/" class="text-sm font-medium hover:text-blue-600 transition-colors">Blog</a>
+					<a href="/about" class="text-sm font-medium hover:text-blue-600 transition-colors">About</a>
+				</div>
+			</nav>
+		</header>
+		<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 min-h-[calc(100vh-4rem)]">
+			<slot />
+		</main>
+		<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 py-8">
+			<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+				&copy; {new Date().getFullYear()} Bryce Ham. All rights reserved.
+			</div>
+		</footer>
+	</body>
+</html>

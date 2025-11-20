@@ -1,15 +1,17 @@
-image: python:3.8
+image: node:lts
 
 cache:
   paths:
-    - cache/
+    - node_modules/
 
 pages:
   script:
-  - apt-get -qq update
-  - apt-get install -qq pandoc poppler-utils
-  - pip install -r requirements.txt
-  - python generate.py
+    - cd new_site
+    - npm install
+    - npm run build
+    - mv dist ../public
   artifacts:
     paths:
-    - public/
+      - public
+  only:
+    - main
