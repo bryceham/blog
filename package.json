@@ -1,16 +1,20 @@
 {
-  "name": "new_site",
+  "name": "madeleine-ham-blog",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "start": "serve dist -l ${PORT:-3000}",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.3",
     "@tailwindcss/vite": "^4.1.17",
     "astro": "^5.16.0",
+    "serve": "^14.2.6",
     "tailwindcss": "^4.1.17"
   },
   "devDependencies": {

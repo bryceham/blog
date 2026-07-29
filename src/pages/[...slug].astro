@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
@@ -13,9 +13,16 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await post.render();
+
+let ogImage;
+if (post.data.image) {
+	ogImage = typeof post.data.image === 'string'
+		? post.data.image
+		: (await getImage({ src: post.data.image, width: 1200, height: 630 })).src;
+}
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
+<Layout title={post.data.title} description={post.data.description} image={ogImage} type="article">
 	<article class="prose prose-lg dark:prose-invert mx-auto">
 		<div class="text-center space-y-4 mb-12">
 			<h1 class="text-4xl font-bold tracking-tight sm:text-5xl mb-4">{post.data.title}</h1>
@@ -42,6 +49,12 @@ const { Content } = await post.render();
 					class="h-full w-full object-cover"
 				/>
 			</div>
+		)}
+
+		{post.data.originalPublication && (
+			<p class="not-prose text-sm italic text-gray-500 dark:text-gray-400 mt-8">
+				This piece was originally published in {post.data.originalPublication.url ? <a href={post.data.originalPublication.url} class="underline hover:text-blue-600">{post.data.originalPublication.name}</a> : post.data.originalPublication.name}.
+			</p>
 		)}
 
 		<div class="mt-8">
