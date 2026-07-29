@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { Image, getImage } from 'astro:assets';
+import { toPlainText, getExcerpt } from '../lib/text';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
@@ -14,6 +15,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 
+const description = post.data.description ?? getExcerpt(toPlainText(post.body));
+
 let ogImage;
 if (post.data.image) {
 	ogImage = typeof post.data.image === 'string'
@@ -22,11 +25,11 @@ if (post.data.image) {
 }
 ---
 
-<Layout title={post.data.title} description={post.data.description} image={ogImage} type="article">
-	<article class="prose prose-lg dark:prose-invert mx-auto">
+<Layout title={post.data.title} description={description} image={ogImage} type="article" publishedDate={post.data.date} author={post.data.author}>
+	<article class="prose prose-lg mx-auto">
 		<div class="text-center space-y-4 mb-12">
 			<h1 class="text-4xl font-bold tracking-tight sm:text-5xl mb-4">{post.data.title}</h1>
-			<div class="text-gray-500 dark:text-gray-400">
+			<div class="text-stone-500">
 				<time datetime={post.data.date.toISOString()}>
 					{post.data.date.toLocaleDateString('en-AU', {
 						year: 'numeric',
@@ -52,8 +55,8 @@ if (post.data.image) {
 		)}
 
 		{post.data.originalPublication && (
-			<p class="not-prose text-sm italic text-gray-500 dark:text-gray-400 mt-8">
-				This piece was originally published in {post.data.originalPublication.url ? <a href={post.data.originalPublication.url} class="underline hover:text-blue-600">{post.data.originalPublication.name}</a> : post.data.originalPublication.name}.
+			<p class="not-prose text-sm italic text-stone-500 mt-8">
+				This piece was originally published in {post.data.originalPublication.url ? <a href={post.data.originalPublication.url} class="underline hover:text-green-600">{post.data.originalPublication.name}</a> : post.data.originalPublication.name}.
 			</p>
 		)}
 

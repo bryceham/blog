@@ -2,58 +2,138 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import { toPlainText, getExcerpt, getReadingTime } from '../lib/text';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+	.map((post) => {
+		const plainText = toPlainText(post.body);
+		return {
+			...post,
+			excerpt: getExcerpt(plainText),
+			readingTime: getReadingTime(plainText),
+		};
+	});
+
+const [featured, ...rest] = posts;
+
+const postsByYear = rest.reduce((acc, post) => {
+	const year = post.data.date.getFullYear();
+	(acc[year] ??= []).push(post);
+	return acc;
+}, {});
+
+const years = Object.keys(postsByYear).sort((a, b) => b - a);
 ---
 
-<Layout title="Madeleine Ham">
-	<div class="space-y-12">
+<Layout>
+	<div class="space-y-16">
 		<section class="text-center space-y-4">
 			<h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
-				<span class="block text-blue-600 dark:text-blue-400">Madeleine Ham</span>
+				<span class="block text-green-600">Madeleine Ham</span>
 			</h1>
-			<p class="max-w-2xl mx-auto text-xl text-gray-500 dark:text-gray-400">
-				Personal blog and thoughts.
+			<p class="max-w-2xl mx-auto text-xl text-stone-500">
+				Proudly Novocastrian, proudly fighting for our future.
 			</p>
 		</section>
 
-		<section class="space-y-8">
-			<h2 class="text-2xl font-bold tracking-tight">Latest Posts</h2>
-			<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-				{posts.map((post, index) => (
-					<a href={`/${post.data.url || post.slug}/`} class="group block space-y-3">
-						{post.data.image && (
-							<div class="aspect-video overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
-								<Image
-									src={post.data.image}
-									alt={post.data.title}
-									width={720}
-									height={405}
-									loading={index < 2 ? "eager" : "lazy"}
-									class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-								/>
-							</div>
-						)}
-						<div class="space-y-2">
-							<h3 class="text-xl font-semibold group-hover:text-blue-600 transition-colors">
-								{post.data.title}
-							</h3>
-							<p class="text-sm text-gray-500 dark:text-gray-400">
-								{post.data.date.toLocaleDateString('en-AU', {
-									year: 'numeric',
-									month: 'long',
-									day: 'numeric',
-								})}
-							</p>
-							<p class="text-gray-600 dark:text-gray-300 line-clamp-3">
-								{post.data.description}
-							</p>
+		{featured && (
+			<section>
+				<a href={`/${featured.data.url || featured.slug}/`} class="group grid gap-6 md:grid-cols-2 items-center">
+					{featured.data.image && (
+						<div class="aspect-video overflow-hidden rounded-xl bg-stone-100 ring-1 ring-green-600/20">
+							<Image
+								src={featured.data.image}
+								alt={featured.data.title}
+								width={960}
+								height={540}
+								loading="eager"
+								class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+							/>
 						</div>
-					</a>
-				))}
-			</div>
-		</section>
+					)}
+					<div class="space-y-3">
+						<div class="flex flex-wrap gap-2">
+							<span class="inline-block text-xs font-semibold uppercase tracking-wide text-white bg-green-600 px-2.5 py-1 rounded-full">
+								Latest post
+							</span>
+							{featured.data.category && (
+								<span class="inline-block text-xs font-semibold uppercase tracking-wide text-green-800 bg-green-100 px-2.5 py-1 rounded-full">
+									{featured.data.category}
+								</span>
+							)}
+							<span class="inline-block text-xs font-medium text-stone-600 bg-stone-100 px-2.5 py-1 rounded-full">
+								{featured.readingTime} min read
+							</span>
+						</div>
+						<h2 class="text-2xl sm:text-3xl font-bold tracking-tight group-hover:text-green-600 transition-colors">
+							{featured.data.title}
+						</h2>
+						<p class="text-sm text-stone-500">
+							{featured.data.date.toLocaleDateString('en-AU', {
+								year: 'numeric',
+								month: 'long',
+								day: 'numeric',
+							})}
+						</p>
+						<p class="text-stone-600">
+							{featured.excerpt}
+						</p>
+					</div>
+				</a>
+			</section>
+		)}
+
+		{years.map((year) => (
+			<section class="space-y-6">
+				<h2 class="flex items-center gap-3 text-2xl font-bold tracking-tight">
+					<span class="w-1.5 h-6 bg-green-600 rounded-full"></span>
+					{year}
+				</h2>
+				<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+					{postsByYear[year].map((post) => (
+						<a href={`/${post.data.url || post.slug}/`} class="group block space-y-3">
+							{post.data.image && (
+								<div class="aspect-video overflow-hidden rounded-lg bg-stone-100">
+									<Image
+										src={post.data.image}
+										alt={post.data.title}
+										width={720}
+										height={405}
+										loading="lazy"
+										class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+									/>
+								</div>
+							)}
+							<div class="space-y-2">
+								<div class="flex flex-wrap gap-2">
+									{post.data.category && (
+										<span class="inline-block text-xs font-semibold uppercase tracking-wide text-green-800 bg-green-100 px-2.5 py-1 rounded-full">
+											{post.data.category}
+										</span>
+									)}
+									<span class="inline-block text-xs font-medium text-stone-600 bg-stone-100 px-2.5 py-1 rounded-full">
+										{post.readingTime} min read
+									</span>
+								</div>
+								<h3 class="text-xl font-semibold group-hover:text-green-600 transition-colors">
+									{post.data.title}
+								</h3>
+								<p class="text-sm text-stone-500">
+									{post.data.date.toLocaleDateString('en-AU', {
+										year: 'numeric',
+										month: 'long',
+										day: 'numeric',
+									})}
+								</p>
+								<p class="text-stone-600 line-clamp-3">
+									{post.excerpt}
+								</p>
+							</div>
+						</a>
+					))}
+				</div>
+			</section>
+		))}
 	</div>
 </Layout>
